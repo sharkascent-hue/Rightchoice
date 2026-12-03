@@ -404,3 +404,6 @@ footer.site .made-by:hover img{transform:translateY(-2px);filter:brightness(1.15
 .form .ok b{display:block;font-family:var(--font-h);font-size:1.05rem;color:#0b3d1f}
 .form .ok span{font-size:.9rem}
 @media (max-width:760px){.form .btn-submit{font-size:.9rem}}
+/* AlmLab credit: its own centred row under the copyright, a little larger */
+footer.site .made-by{flex-basis:100%;justify-content:center;margin-top:4px;font-size:.9rem}
+footer.site .made-by img{height:52px}

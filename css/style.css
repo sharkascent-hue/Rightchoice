@@ -404,6 +404,8 @@ footer.site .made-by:hover img{transform:translateY(-2px);filter:brightness(1.15
 .form .ok b{display:block;font-family:var(--font-h);font-size:1.05rem;color:#0b3d1f}
 .form .ok span{font-size:.9rem}
 @media (max-width:760px){.form .btn-submit{font-size:.9rem}}
+/* mobile menu fixes: buttons keep button layout; top set by JS to sit under header */
+.mnav .btns a.btn{display:inline-flex;padding:1.05em 1em;border-bottom:0;font-family:var(--font-h);font-weight:800;font-size:.98rem;color:#fff}
 /* AlmLab credit: its own centred row under the copyright, a little larger */
 footer.site .made-by{flex-basis:100%;justify-content:center;margin-top:4px;font-size:.9rem}
 footer.site .made-by img{height:52px}

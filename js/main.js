@@ -1,6 +1,6 @@
 (function(){
   var b=document.querySelector('.burger'),m=document.querySelector('.mnav');
-  if(b&&m){b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
+  if(b&&m){b.addEventListener('click',function(){var h=document.querySelector('header.site');if(h)m.style.top=Math.max(0,h.getBoundingClientRect().bottom)+'px';var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
     m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');document.body.style.overflow=''})})}
 
   // Quote forms: submit to Web3Forms (emails the enquiry); WhatsApp as an alternative

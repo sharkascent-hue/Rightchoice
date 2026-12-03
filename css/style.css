@@ -390,3 +390,17 @@ footer.site .made-by{display:inline-flex;align-items:center;gap:10px;color:#8fa0
 footer.site .made-by img{height:40px;width:auto;transition:transform .2s,filter .2s}
 footer.site .made-by:hover{color:#fff}
 footer.site .made-by:hover img{transform:translateY(-2px);filter:brightness(1.15)}
+
+/* Web3Forms submit */
+.form .hp{position:absolute;left:-9999px;opacity:0;pointer-events:none}
+.form .btn-submit{width:100%;padding:1.2em 1em;font-size:1rem;margin-top:4px}
+.form .btn-submit[disabled]{opacity:.7;cursor:wait;transform:none}
+.form .wa-alt{background:none;border:0;cursor:pointer;font:600 .86rem var(--font);color:#128c4a;display:flex;gap:6px;align-items:center;justify-content:center;padding:4px;margin:-2px auto 0}
+.form .wa-alt svg{width:17px;height:17px}
+.form .wa-alt:hover{text-decoration:underline}
+.form .ok{display:flex;gap:12px;align-items:flex-start;background:#e9f9ef;border:1.5px solid #1fbf5b;border-radius:12px;padding:16px;color:#14532d}
+.form .ok[hidden]{display:none}
+.form .ok svg{width:26px;height:26px;color:#1fbf5b;flex:none}
+.form .ok b{display:block;font-family:var(--font-h);font-size:1.05rem;color:#0b3d1f}
+.form .ok span{font-size:.9rem}
+@media (max-width:760px){.form .btn-submit{font-size:.9rem}}

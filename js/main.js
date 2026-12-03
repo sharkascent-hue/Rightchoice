@@ -3,28 +3,37 @@
   if(b&&m){b.addEventListener('click',function(){var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
     m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');document.body.style.overflow=''})})}
 
-  // Quote forms: send the enquiry by WhatsApp or email (no server needed)
-  var WA='353870651238',EMAIL='rightchoiceroofing.ie@gmail.com';
+  // Quote forms: submit to Web3Forms (emails the enquiry); WhatsApp as an alternative
+  var WA='353870651238';
   document.querySelectorAll('form.form').forEach(function(f){
-    var err=f.querySelector('.err');
-    function msg(){
+    var err=f.querySelector('.err'),ok=f.querySelector('.ok'),btn=f.querySelector('.btn-submit');
+    function valid(){
       var d=new FormData(f),n=(d.get('name')||'').trim(),p=(d.get('phone')||'').trim();
-      if(!n||!p){if(err){err.style.display='block'}return null}
-      if(err)err.style.display='none';
-      var lines=['Hi Right Choice Roofing, I\'d like a free quote.','Name: '+n,'Phone: '+p];
-      if(d.get('area'))lines.push('Area: '+d.get('area'));
-      if(d.get('service'))lines.push('Job: '+d.get('service'));
-      if(d.get('details'))lines.push('Details: '+d.get('details'));
-      lines.push('(Sent from '+document.title.split('|')[0].trim()+')');
-      return lines.join('\n');
+      if(!n||!p){err.textContent='Please add your name and phone number.';err.style.display='block';(n?f.phone:f.name).focus();return null}
+      err.style.display='none';return d;
     }
-    f.addEventListener('submit',function(e){e.preventDefault()});
-    f.querySelectorAll('[data-send]').forEach(function(btn){
-      btn.addEventListener('click',function(e){
-        e.preventDefault();var t=msg();if(!t)return;
-        if(btn.dataset.send==='wa'){window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t),'_blank','noopener')}
-        else{location.href='mailto:'+EMAIL+'?subject='+encodeURIComponent('Free quote request')+'&body='+encodeURIComponent(t)}
-      });
+    f.addEventListener('submit',function(e){
+      e.preventDefault();var d=valid();if(!d)return;
+      d.append('page',location.href);
+      var label=btn.querySelector('span'),old=label.textContent;btn.disabled=true;label.textContent='Sending…';
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Accept':'application/json'},body:d})
+        .then(function(r){return r.json()})
+        .then(function(res){
+          if(!res.success)throw new Error(res.message||'failed');
+          [].forEach.call(f.children,function(el){if(!el.classList.contains('ok'))el.style.display='none'});
+          ok.hidden=false;
+        })
+        .catch(function(){
+          err.innerHTML='Sorry, that didn’t send. Please call <a href="tel:+353858625446">085 862 5446</a> or use WhatsApp.';
+          err.style.display='block';btn.disabled=false;label.textContent=old;
+        });
+    });
+    var wa=f.querySelector('[data-send="wa"]');
+    if(wa)wa.addEventListener('click',function(){
+      var d=valid();if(!d)return;
+      var t=['Hi Right Choice Roofing, I\'d like a free quote.','Name: '+d.get('name'),'Phone: '+d.get('phone')];
+      if(d.get('area'))t.push('Area: '+d.get('area'));if(d.get('service'))t.push('Job: '+d.get('service'));if(d.get('details'))t.push('Details: '+d.get('details'));
+      window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t.join('\n')),'_blank','noopener');
     });
   });
 

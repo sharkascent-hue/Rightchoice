@@ -193,18 +193,26 @@ def footer(R):
 </html>
 """
 
+WEB3FORMS_KEY = "fe6648ac-7127-4393-83a3-d2ba4a68011d"
+
 def quote_card(heading="Get your free quote", sub="Tell us about the job and we'll get straight back to you.", area="", service="", hlevel="h2"):
     opts = "".join(f'<option{" selected" if o == service else ""}>{e(o)}</option>' for o in QUOTE_OPTIONS)
     return f"""<div class="quote-card" id="quote">
  <div class="qc-head"><span class="qc-tag">Free quote · No call-out charge</span><{hlevel}>{e(heading)}</{hlevel}><p>{e(sub)}</p></div>
- <form class="form" novalidate>
+ <form class="form" action="https://api.web3forms.com/submit" method="POST" novalidate>
+  <input type="hidden" name="access_key" value="{WEB3FORMS_KEY}">
+  <input type="hidden" name="subject" value="New quote request — Right Choice Roofing website">
+  <input type="hidden" name="from_name" value="Right Choice Roofing website">
+  <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="row"><div><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" placeholder="Your name" required></div>
   <div><label for="q-phone">Phone</label><input id="q-phone" name="phone" type="tel" autocomplete="tel" placeholder="08X XXX XXXX" required></div></div>
   <div class="row"><div><label for="q-area">Town / area</label><input id="q-area" name="area" value="{e(area)}" placeholder="e.g. Swords" autocomplete="address-level2"></div>
   <div><label for="q-svc">What do you need?</label><select id="q-svc" name="service"><option value="">Choose…</option>{opts}</select></div></div>
   <div><label for="q-det">Details (optional)</label><textarea id="q-det" name="details" rows="2" placeholder="e.g. leak above the back bedroom after the storm"></textarea></div>
-  <p class="err">Please add your name and phone number.</p>
-  <div class="send"><button class="btn btn-wa" data-send="wa">{I['wa']} Send on WhatsApp</button><button class="btn btn-blue" data-send="email">{I['mail']} Send by email</button></div>
+  <p class="err" role="alert">Please add your name and phone number.</p>
+  <button type="submit" class="btn btn-amber btn-submit">{I['quote']} <span>Send my free quote request</span></button>
+  <button type="button" class="wa-alt" data-send="wa">{I['wa']} or send it on WhatsApp instead</button>
+  <div class="ok" role="status" hidden>{I['check']}<div><b>Thanks — request received!</b><span>We'll be in touch shortly. For anything urgent call <a href="tel:{BIZ['phone_intl']}">{BIZ['phone']}</a>.</span></div></div>
   <p class="note">{I['shield']} Fully insured · <span class="stars">{STARS}</span> {BIZ['reviews']} Google reviews · or call <a href="tel:{BIZ['phone_intl']}">{BIZ['phone']}</a></p>
  </form>
 </div>"""

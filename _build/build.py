@@ -365,7 +365,7 @@ def areas_grid(R):
 
 # ================================================================== PAGES
 def build_home():
-    R = ""
+    R = "/"
     schemas = [biz_schema(), {"@context": "https://schema.org", "@type": "WebSite", "@id": D + "/#website", "url": D + "/", "name": BIZ["name"], "publisher": {"@id": D + "/#business"}}, faq_schema(HOME_FAQS)]
     h = head(R, "Roofers Dublin, Meath, Louth & Wicklow | Right Choice Roofing & Chimneys",
              "Trusted roofing & chimney specialists serving Dublin, Meath, Louth & Wicklow. Roof repairs, new roofs, chimney repairs, flat roofs & leadwork. 5★ from 96 Google reviews. Free quotes.", "", schemas)
@@ -394,7 +394,7 @@ def build_home():
     write("", h + header(R) + body + footer(R), "1.0")
 
 def build_services_index():
-    R = "../"
+    R = "/"
     crumbs = [("Home", ""), ("Services", "services")]
     h = head(R, "Roofing & Chimney Services | Repairs, Re-Roofs, Flat Roofs",
              "All our roofing and chimney services: roof repairs, new roofs, chimney repairs & rebuilds, GRP flat roofs, leadwork, fascia, soffit & guttering and emergency storm repairs.", "services",
@@ -404,7 +404,7 @@ def build_services_index():
     write("services", h + header(R) + body + footer(R), "0.8")
 
 def build_service(s):
-    R = "../"
+    R = "/"
     slug = s["slug"]
     crumbs = [("Home", ""), ("Services", "services"), (s["name"], slug)]
     desc = f"{s['name']} across Dublin, Meath, Louth & Wicklow. {s['short']} Fully insured, 5★ Google rated. Free quotes — call {BIZ['phone']}."
@@ -428,7 +428,7 @@ def build_service(s):
     write(slug, h + header(R) + body + footer(R), "0.9")
 
 def build_areas_index():
-    R = "../"
+    R = "/"
     crumbs = [("Home", ""), ("Areas", "areas")]
     h = head(R, "Areas We Cover | Roofers in Dublin, Meath, Louth & Wicklow",
              "Right Choice Roofing & Chimneys serve Dublin, Meath, Louth and Wicklow. Find your local roofer.", "areas", [biz_schema(), crumbs_schema(crumbs)])
@@ -442,7 +442,7 @@ def build_areas_index():
     write("areas", h + header(R) + body + footer(R), "0.8")
 
 def build_county(c):
-    R = "../"
+    R = "/"
     slug = "roofers-" + c["slug"]
     n = c["name"]
     crumbs = [("Home", ""), ("Areas", "areas"), (f"Roofers {n}", slug)]
@@ -473,7 +473,7 @@ def build_county(c):
     write(slug, h + header(R) + body + footer(R), "0.9")
 
 def build_combo(sv, c):
-    R = "../"
+    R = "/"
     s = SVC[sv]
     n = c["name"]
     sname = s["name"].split(" (")[0]
@@ -507,7 +507,7 @@ def build_combo(sv, c):
     write(slug, h + header(R) + body + footer(R), "0.8")
 
 def build_town(t):
-    R = "../"
+    R = "/"
     c = CTY[t["county"]]
     n, cn = t["name"], c["name"]
     slug = "roofers-" + t["slug"]
@@ -548,7 +548,7 @@ def build_town(t):
     write(slug, h + header(R) + body + footer(R), "0.7")
 
 def build_work():
-    R = "../"
+    R = "/"
     crumbs = [("Home", ""), ("Our Work", "our-work")]
     h = head(R, "Our Work | Recent Roofing & Chimney Projects",
              "Photos of recent re-roofs, natural slate roofs, chimney repairs, GRP flat roofs and fascia work by Right Choice Roofing & Chimneys.", "our-work", [biz_schema(), crumbs_schema(crumbs)])
@@ -557,7 +557,7 @@ def build_work():
     write("our-work", h + header(R) + body + footer(R), "0.6")
 
 def build_contact():
-    R = "../"
+    R = "/"
     crumbs = [("Home", ""), ("Contact", "contact")]
     h = head(R, "Contact Us | Free Roofing Quotes | Call 085 862 5446",
              f"Contact Right Choice Roofing & Chimneys for a free quote. Call or text {BIZ['phone']}, WhatsApp {BIZ['wa']} or email {BIZ['email']}.", "contact", [biz_schema(), crumbs_schema(crumbs)])
@@ -578,7 +578,7 @@ def simple_hero(R, crumbs, h1, sub=""):
     return f"""<section class="hero-simple"><div class="wrap">{crumbs_html(R, crumbs)}<h1>{h1}</h1>{f'<p>{sub}</p>' if sub else ''}</div></section>"""
 
 def build_privacy():
-    R = "../"
+    R = "/"
     crumbs = [("Home", ""), ("Privacy policy", "privacy-policy")]
     h = head(R, "Privacy Policy", f"How {BIZ['name']} uses the details you send through our quote form, and how we use cookies.", "privacy-policy", [crumbs_schema(crumbs)])
     who = f"{e(BIZ['name'])}" + (f", based in {e(base_place())}" if base_place() else "")
@@ -613,7 +613,7 @@ def build_privacy():
 
 def build_thank_you():
     """Shown after a quote request sends. No menu links; not in the sitemap; noindex."""
-    R = "../"
+    R = "/"
     h = head(R, "Thank You", "Thanks for your quote request.", "thank-you", [], noindex=True)
     body = f"""<header class="site ty-head"><div class="wrap"><span class="logo"><img src="{R}img/logo-header.webp" alt="{e(BIZ['name'])}" width="440" height="212"></span></div></header>
 <main id="main" class="ty">

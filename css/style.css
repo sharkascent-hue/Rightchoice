@@ -121,6 +121,10 @@ nav.main .dd strong{display:block;font-family:var(--font-h);font-size:.75rem;let
 .form .note{font-size:.8rem;color:var(--muted);text-align:center;margin:4px 0 0;display:flex;gap:6px;justify-content:center;align-items:center;flex-wrap:wrap}
 .form .note svg{width:15px;height:15px;color:var(--blue)}
 .form .err{color:#b91c1c;font-size:.85rem;display:none;margin:0}
+.form .tel{display:flex;align-items:stretch;min-width:0}
+.form .tel .cc{display:flex;align-items:center;flex:none;padding:0 11px;border:1.5px solid var(--line);border-right:0;border-radius:10px 0 0 10px;background:#e6ebf3;font-weight:700;font-size:16px;color:var(--ink);white-space:nowrap}
+.form .tel input{border-radius:0 10px 10px 0;min-width:0;flex:1 1 auto}
+.form input.bad,.form .tel input.bad{border-color:#b91c1c}
 
 /* trust card overlapping hero + marquee */
 .trust{padding:0;position:relative;z-index:5;margin-top:-76px}
@@ -348,6 +352,8 @@ footer.site .base{border-top:1px solid rgba(255,255,255,.08);margin-top:28px;pad
   .form{padding:16px 16px 14px;gap:9px}
   .form .row{gap:9px}
   .form input,.form select,.form textarea{padding:11px 12px}
+  .form .row-tel{grid-template-columns:1fr 1.4fr}
+  .form .tel .cc{padding:0 8px;font-size:15px}.form .tel input{padding-left:9px;padding-right:6px}
   .form label{font-size:.7rem;margin-bottom:3px}
   .form textarea{min-height:48px}
   .form .send .btn{font-size:.78rem;gap:.4em}

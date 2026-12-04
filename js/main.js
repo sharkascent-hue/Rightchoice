@@ -47,10 +47,21 @@
   var WA='353870651238';
   document.querySelectorAll('form.form').forEach(function(f){
     var err=f.querySelector('.err'),btn=f.querySelector('.btn-submit');
+    // Name and phone are a must. +353 is fixed in front of the phone box, so we want the 9 digits after it
+    // (85 123 4567); 085 123 4567, +353 85 123 4567 and 8-digit Dublin landlines (1 234 5678) are accepted too.
     function valid(){
-      var d=new FormData(f),n=(d.get('name')||'').trim(),p=(d.get('phone')||'').trim();
-      if(!n||!p){err.textContent='Please add your name and phone number.';err.style.display='block';(n?f.phone:f.name).focus();return null}
-      err.style.display='none';return d;
+      var nEl=f.elements.name,pEl=f.elements.phone;
+      nEl.classList.remove('bad');pEl.classList.remove('bad');
+      var n=nEl.value.trim().replace(/\s+/g,' '),dg=pEl.value.replace(/\D/g,'');
+      if(dg.indexOf('00353')===0)dg=dg.slice(5);else if(dg.indexOf('353')===0&&dg.length>10)dg=dg.slice(3);
+      if(dg.charAt(0)==='0')dg=dg.slice(1);
+      var okP=(dg.length===9||(dg.length===8&&dg.charAt(0)==='1'))&&!/^(\d)\1+$/.test(dg);
+      var bad=!/[A-Za-z\u00C0-\u024F]{2,}/.test(n)?[nEl,'Please enter your name.']:!okP?[pEl,'Please enter your 9-digit number after +353, e.g. 85 123 4567.']:null;
+      if(bad){bad[0].classList.add('bad');err.textContent=bad[1];err.style.display='block';bad[0].focus();return null}
+      err.style.display='none';
+      nEl.value=n;
+      pEl.value=dg.length===9?dg.replace(/^(\d{2})(\d{3})(\d{4})$/,'$1 $2 $3'):dg.replace(/^(\d)(\d{3})(\d{4})$/,'$1 $2 $3');
+      var d=new FormData(f);d.set('phone','+353 '+pEl.value);return d;
     }
     f.addEventListener('submit',function(e){
       e.preventDefault();var d=valid();if(!d)return;

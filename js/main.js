@@ -3,10 +3,46 @@
   if(b&&m){b.addEventListener('click',function(){var h=document.querySelector('header.site');if(h)m.style.top=Math.max(0,h.getBoundingClientRect().bottom)+'px';var o=m.classList.toggle('open');b.setAttribute('aria-expanded',o);document.body.style.overflow=o?'hidden':''});
     m.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){m.classList.remove('open');document.body.style.overflow=''})})}
 
-  // Quote forms: submit to Web3Forms (emails the enquiry); WhatsApp as an alternative
+  // ---- Tracking: Google tag runs in Consent Mode (see <head>); cookie banner sets consent
+  var T=window.RC_TRACK||{};
+  function hasTags(){return typeof window.gtag==='function'&&(T.ga4||T.ads)}
+  function track(name,params,label,cb){
+    var done=false;function fin(){if(!done){done=true;if(cb)cb()}}
+    if(hasTags()){
+      var p={};for(var k in params)p[k]=params[k];p.event_callback=fin;p.event_timeout=1500;
+      gtag('event',name,p);
+      if(T.ads&&label)gtag('event','conversion',{send_to:T.ads+'/'+label});
+      setTimeout(fin,1600);
+    }else fin();
+  }
+  document.addEventListener('click',function(ev){
+    var a=ev.target.closest&&ev.target.closest('a[href^="tel:"]');
+    if(a)track('phone_call_click',{link_url:a.getAttribute('href'),page_location:location.href},T.callLabel);
+  });
+  var ck=document.querySelector('.cookie');
+  function getC(){try{return localStorage.getItem('rc_consent')}catch(e){return null}}
+  function setC(v){
+    try{localStorage.setItem('rc_consent',v)}catch(e){}
+    var g=v==='granted'?'granted':'denied';
+    if(typeof window.gtag==='function')gtag('consent','update',{analytics_storage:g,ad_storage:g,ad_user_data:g,ad_personalization:'denied'});
+    if(g==='denied'){ // remove any Google cookies set under an earlier "Accept"
+      document.cookie.split(';').forEach(function(c){var n=c.split('=')[0].trim();
+        if(/^(_ga|_gid|_gat|_gcl)/.test(n)){var h=location.hostname.split('.');
+          for(var i=0;i<h.length-1;i++){var dm=h.slice(i).join('.');document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/;domain=.'+dm}
+          document.cookie=n+'=;expires=Thu, 01 Jan 1970 00:00:00 GMT;path=/'}});
+    }
+    if(ck)ck.hidden=true;
+  }
+  if(ck){
+    if(!getC())ck.hidden=false;
+    ck.querySelectorAll('[data-consent]').forEach(function(b){b.addEventListener('click',function(){setC(b.getAttribute('data-consent'))})});
+  }
+  document.querySelectorAll('[data-cookie-settings]').forEach(function(b){b.addEventListener('click',function(){if(ck)ck.hidden=false})});
+
+  // Quote forms: submit to Web3Forms (emails the enquiry), then go to /thank-you/; WhatsApp as an alternative
   var WA='353870651238';
   document.querySelectorAll('form.form').forEach(function(f){
-    var err=f.querySelector('.err'),ok=f.querySelector('.ok'),btn=f.querySelector('.btn-submit');
+    var err=f.querySelector('.err'),btn=f.querySelector('.btn-submit');
     function valid(){
       var d=new FormData(f),n=(d.get('name')||'').trim(),p=(d.get('phone')||'').trim();
       if(!n||!p){err.textContent='Please add your name and phone number.';err.style.display='block';(n?f.phone:f.name).focus();return null}
@@ -20,8 +56,8 @@
         .then(function(r){return r.json()})
         .then(function(res){
           if(!res.success)throw new Error(res.message||'failed');
-          [].forEach.call(f.children,function(el){if(!el.classList.contains('ok'))el.style.display='none'});
-          ok.hidden=false;
+          label.textContent='Sent ✓';
+          track('generate_lead',{form_location:location.pathname,service:d.get('service')||'',area:d.get('area')||''},T.leadLabel,function(){location.href='/thank-you/'});
         })
         .catch(function(){
           err.innerHTML='Sorry, that didn’t send. Please call <a href="tel:+353858625446">085 862 5446</a> or use WhatsApp.';

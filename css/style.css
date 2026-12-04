@@ -409,3 +409,44 @@ footer.site .made-by:hover img{transform:translateY(-2px);filter:brightness(1.15
 /* AlmLab credit: its own centred row under the copyright, a little larger */
 footer.site .made-by{flex-basis:100%;justify-content:center;margin-top:4px;font-size:.9rem}
 footer.site .made-by img{height:52px}
+/* ---- footer business details (name, base, phone, email) */
+footer.site .nap{display:flex;flex-wrap:wrap;align-items:center;gap:10px 26px;border-top:1px solid rgba(255,255,255,.08);margin-top:28px;padding-top:24px;font-size:.92rem}
+footer.site .nap b{color:#fff;font-family:var(--font-h);font-size:1rem}
+footer.site .nap span,footer.site .nap a{display:inline-flex;align-items:center;gap:8px;color:#cdd9f0}
+footer.site .nap svg{width:16px;height:16px;color:var(--amber);flex:none}
+footer.site .base a{color:#a9b8d3}
+.linkish{background:none;border:0;padding:0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer}
+footer.site .linkish{color:#a9b8d3;text-decoration:none}footer.site .linkish:hover{color:var(--amber)}
+/* ---- cookie banner */
+.cookie{position:fixed;left:16px;right:16px;bottom:16px;z-index:80;max-width:760px;margin:0 auto;background:#fff;color:var(--text);border-radius:16px;box-shadow:0 20px 50px -12px rgba(7,22,48,.45);border:1px solid var(--line);padding:18px 20px;display:flex;align-items:center;gap:18px}
+.cookie[hidden]{display:none}
+.cookie p{margin:0;font-size:.92rem;line-height:1.5}
+.cookie p a{color:var(--blue)}
+.cookie .ck-btns{display:flex;gap:10px;flex:none}
+.cookie .btn{padding:.8em 1.3em;font-size:.88rem}
+/* ---- simple hero (privacy policy) */
+.hero-simple{background:linear-gradient(135deg,var(--navy),#0f2f6e);color:#fff;padding:56px 0 50px}
+.hero-simple h1{color:#fff;font-size:clamp(2rem,4vw,3rem);margin:0 0 10px}
+.hero-simple p{color:#cdd9f0;margin:0;font-size:1.08rem}
+.wrap.narrow{max-width:820px}
+.prose ul.plain{padding-left:22px;margin:0 0 1.2em}.prose ul.plain li{margin:.35em 0}
+.prose code{background:var(--bg-2);padding:1px 6px;border-radius:5px;font-size:.88em}
+/* ---- thank-you page */
+.ty-head{position:static}.ty-head .wrap{justify-content:center}
+.ty{background:linear-gradient(135deg,var(--navy),#0f2f6e);min-height:60vh;display:flex;align-items:center;justify-content:center;padding:60px 16px}
+.ty-card{background:#fff;border-radius:22px;box-shadow:0 30px 70px -20px rgba(0,0,0,.5);padding:44px 36px;max-width:560px;width:100%;text-align:center;border-top:6px solid var(--amber)}
+.ty-ic{display:inline-flex;width:76px;height:76px;border-radius:50%;background:#e7f8ee;color:var(--wa);align-items:center;justify-content:center;margin-bottom:18px}
+.ty-ic svg{width:44px;height:44px}
+.ty-card h1{font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 10px;color:var(--ink)}
+.ty-card p{font-size:1.1rem;margin:0 0 8px}
+.ty-card .ty-urgent{margin-bottom:26px}.ty-card .ty-urgent a{color:var(--blue);font-weight:700}
+.ty-foot{padding-top:0}.ty-foot .nap{margin-top:0;justify-content:center}.ty-foot .base{justify-content:center}
+@media (max-width:760px){
+  .cookie{flex-direction:column;align-items:stretch;bottom:12px;left:12px;right:12px;padding:14px;gap:12px}
+  .cookie p{font-size:.82rem}
+  .cookie .btn{padding:.7em 1em}
+  .cookie .ck-btns .btn{flex:1}
+  footer.site .nap{flex-direction:column;align-items:flex-start;gap:8px}
+  .ty-foot .nap{align-items:center}
+  .hero-simple{padding:36px 0 32px}
+}

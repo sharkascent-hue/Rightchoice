@@ -56,10 +56,9 @@ def biz_schema():
         "@context": "https://schema.org", "@type": "RoofingContractor", "@id": D + "/#business",
         "name": BIZ["name"], "url": D + "/", "telephone": BIZ["phone_intl"], "email": BIZ["email"],
         "logo": D + "/img/logo.png", "image": [D + "/img/og.jpg", D + "/img/" + IMG["progress"][0]],
-        "priceRange": "€€", "description": "Roofing and chimney specialists serving Dublin, Meath, Louth, Westmeath, Wicklow, Kildare, Carlow, Cavan, Wexford and nationwide. Roof repairs, new roofs, chimney repairs and rebuilds, flat roofs, leadwork, fascia, soffit and guttering. Fully insured, free quotes.",
-        "areaServed": [{"@type": "AdministrativeArea", "name": f"County {c['name']}"} for c in COUNTIES] +
-                      [{"@type": "AdministrativeArea", "name": n} for n in ["County Westmeath", "County Kildare", "County Carlow", "County Cavan", "County Wexford"]],
-        "address": {"@type": "PostalAddress", "addressCountry": "IE"},
+        "priceRange": "€€", "description": "Roofing and chimney specialists serving Dublin, Meath, Louth and Wicklow. Roof repairs, new roofs, chimney repairs and rebuilds, flat roofs, leadwork, fascia, soffit and guttering. Fully insured, free quotes.",
+        "areaServed": [{"@type": "AdministrativeArea", "name": f"County {c['name']}"} for c in COUNTIES],
+        "address": {k: v for k, v in {"@type": "PostalAddress", "addressLocality": BIZ["base_town"], "addressRegion": f"Co. {BIZ['base_county']}" if BIZ["base_county"] else "", "addressCountry": "IE"}.items() if v},
         "knowsAbout": [s["name"] for s in SERVICES],
         "contactPoint": {"@type": "ContactPoint", "telephone": BIZ["phone_intl"], "contactType": "customer service", "areaServed": "IE", "availableLanguage": "English"},
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Roofing & chimney services", "itemListElement": [
@@ -81,7 +80,19 @@ def service_schema(name, slug, area_names, desc):
             "areaServed": [{"@type": "Place", "name": a} for a in area_names]}
 
 # ------------------------------------------------------------------ chrome
-def head(R, title, desc, slug, schemas, og_img="img/og.jpg"):
+def tracking_head():
+    """Google tag with Consent Mode: everything denied until the visitor accepts the cookie banner."""
+    ids = [x for x in (GA4_ID, ADS_ID) if x]
+    cfg = "".join(f"gtag('config','{x}');" for x in ids)
+    conf = json.dumps({"ga4": GA4_ID, "ads": ADS_ID, "leadLabel": ADS_LEAD_LABEL, "callLabel": ADS_CALL_LABEL})
+    loader = f'<script async src="https://www.googletagmanager.com/gtag/js?id={ids[0]}"></script>' if ids else ""
+    return f"""<script>window.RC_TRACK={conf};window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}
+gtag('consent','default',{{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500}});
+try{{if(localStorage.getItem('rc_consent')==='granted')gtag('consent','update',{{analytics_storage:'granted',ad_storage:'granted',ad_user_data:'granted'}})}}catch(e){{}}
+gtag('js',new Date());{cfg}</script>
+{loader}"""
+
+def head(R, title, desc, slug, schemas, og_img="img/og.jpg", noindex=False):
     full = title if "Right Choice" in title else f"{title} | Right Choice Roofing"
     sj = "\n".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
     return f"""<!doctype html>
@@ -92,7 +103,8 @@ def head(R, title, desc, slug, schemas, og_img="img/og.jpg"):
 <title>{e(full)}</title>
 <meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{url(slug)}">
-<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="robots" content="{"noindex,follow" if noindex else "index,follow,max-image-preview:large"}">
+{tracking_head()}
 <meta name="geo.region" content="IE">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="en_IE">
@@ -125,7 +137,7 @@ def header(R, active=""):
     m_area = "".join(f'<a href="{L(R, "roofers-" + c["slug"])}">Roofers {c["name"]}</a>' for c in COUNTIES)
     return f"""<a class="sr" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap">
- <div class="tb-l"><span><span class="stars">{STARS}</span> 5.0 from {BIZ['reviews']} Google reviews</span><span class="hide-m">Serving nationwide · Fully insured · Free quotes</span></div>
+ <div class="tb-l"><span><span class="stars">{STARS}</span> 5.0 from {BIZ['reviews']} Google reviews</span><span class="hide-m">Serving Dublin, Meath, Louth &amp; Wicklow · Fully insured · Free quotes</span></div>
  <div class="tb-r"><a href="mailto:{BIZ['email']}">{BIZ['email']}</a><a href="https://wa.me/{BIZ['wa_intl']}">WhatsApp {BIZ['wa']}</a></div>
 </div></div>
 <header class="site"><div class="wrap">
@@ -162,7 +174,7 @@ def footer(R):
         towns += f'<div><b>{c["name"]}:</b>' + "".join(f'<a href="{L(R, "roofers-" + t)}">Roofer {e(TWN[t]["name"])}</a>' for t in c["towns"]) + "</div>"
     return f"""</main>
 <section class="cta"><div class="wrap">
- <div><h2>Need a roofer you can trust?</h2><p>Free, no-obligation quotes nationwide — Dublin, Meath, Louth, Westmeath, Wicklow, Kildare, Carlow, Cavan &amp; Wexford.</p></div>
+ <div><h2>Need a roofer you can trust?</h2><p>Free, no-obligation quotes across Dublin, Meath, Louth &amp; Wicklow.</p></div>
  <div class="btns"><a class="btn btn-amber btn-lg" href="tel:{BIZ['phone_intl']}">{I['phone']} Call {BIZ['phone']}</a><a class="btn btn-ghost btn-lg" href="#quote">Get a Free Quote</a></div>
 </div></section>
 <footer class="site"><div class="wrap">
@@ -180,7 +192,8 @@ def footer(R):
    <li><a href="{L(R, 'our-work')}">Our work</a></li></ul></div>
  </div>
  <div class="towns">{towns}</div>
- <div class="base"><span>© <span id="yr">{datetime.date.today().year}</span> {e(BIZ['name'])}. All rights reserved.</span><a class="made-by" href="https://almlabmarketing.com" target="_blank" rel="noopener">Website made by <img src="https://almlabmarketing.com/almlab-credit.png" alt="AlmLab" width="106" height="40" loading="lazy"></a></div>
+ {nap()}
+ <div class="base"><span>© <span id="yr">{datetime.date.today().year}</span> {e(BIZ['name'])}. All rights reserved. · <a href="{L(R, 'privacy-policy')}">Privacy policy</a> · <button type="button" class="linkish" data-cookie-settings>Cookie settings</button></span><a class="made-by" href="https://almlabmarketing.com" target="_blank" rel="noopener">Website made by <img src="https://almlabmarketing.com/almlab-credit.png" alt="AlmLab" width="106" height="40" loading="lazy"></a></div>
 </div></footer>
 <nav class="mbar" aria-label="Quick contact">
  <a href="tel:{BIZ['phone_intl']}">{I['phone']}Call</a>
@@ -188,10 +201,26 @@ def footer(R):
  <a class="q" href="#quote">{I['quote']}Free Quote</a>
 </nav>
 <div class="lightbox" aria-hidden="true"><button aria-label="Close">×</button><img alt=""></div>
+{cookie_banner(R)}
 <script src="{R}js/main.js?v={VER}" defer></script>
 </body>
 </html>
 """
+
+def base_place():
+    if BIZ["base_town"] and BIZ["base_county"]: return f'{BIZ["base_town"]}, Co. {BIZ["base_county"]}'
+    return BIZ["base_town"] or (f'Co. {BIZ["base_county"]}' if BIZ["base_county"] else "")
+
+def nap():
+    """Company name, base town/county, phone and email: shown in the footer of every page."""
+    place = f'<span>{I["pin"]} Based in {e(base_place())}</span>' if base_place() else ""
+    return f"""<div class="nap"><b>{e(BIZ['name'])}</b>{place}<a href="tel:{BIZ['phone_intl']}">{I['phone']} {BIZ['phone']}</a><a href="mailto:{BIZ['email']}">{I['mail']} {BIZ['email']}</a></div>"""
+
+def cookie_banner(R):
+    return f"""<div class="cookie" role="dialog" aria-live="polite" aria-label="Cookie consent" hidden>
+ <p>We'd like to use Google Analytics and Google Ads cookies to see how the site is used and measure our ads. They're only set if you accept. <a href="{L(R, 'privacy-policy')}">Privacy policy</a></p>
+ <div class="ck-btns"><button type="button" class="btn btn-outline" data-consent="denied">Decline</button><button type="button" class="btn btn-blue" data-consent="granted">Accept</button></div>
+</div>"""
 
 WEB3FORMS_KEY = "fe6648ac-7127-4393-83a3-d2ba4a68011d"
 
@@ -212,7 +241,6 @@ def quote_card(heading="Get your free quote", sub="Tell us about the job and we'
   <p class="err" role="alert">Please add your name and phone number.</p>
   <button type="submit" class="btn btn-amber btn-submit">{I['quote']} <span>Send my free quote request</span></button>
   <button type="button" class="wa-alt" data-send="wa">{I['wa']} or send it on WhatsApp instead</button>
-  <div class="ok" role="status" hidden>{I['check']}<div><b>Thanks — request received!</b><span>We'll be in touch shortly. For anything urgent call <a href="tel:{BIZ['phone_intl']}">{BIZ['phone']}</a>.</span></div></div>
   <p class="note">{I['shield']} Fully insured · <span class="stars">{STARS}</span> {BIZ['reviews']} Google reviews · or call <a href="tel:{BIZ['phone_intl']}">{BIZ['phone']}</a></p>
  </form>
 </div>"""
@@ -295,7 +323,7 @@ def phero(R, crumbs, h1, sub, imgkey, form=None, ctas=True, home=False):
     return f"""<section class="hero{' home' if home else ''}">
  <div class="montage" aria-hidden="true">{tiles}</div>
  <div class="wrap">
-  <div class="h-head">{cr}{rating}<h1>{h1}</h1><div class="h-areas">{I["pin"]}<span><b>Serving nationwide:</b> {" · ".join(ALL_AREAS)}</span></div></div>
+  <div class="h-head">{cr}{rating}<h1>{h1}</h1><div class="h-areas">{I["pin"]}<span><b>Areas we cover:</b> {" · ".join(ALL_AREAS)}</span></div></div>
   {form or quote_card()}
   <div class="h-rest"><p class="sub">{sub}</p>{btns}{ticks}</div>
  </div>
@@ -339,24 +367,24 @@ def areas_grid(R):
 def build_home():
     R = ""
     schemas = [biz_schema(), {"@context": "https://schema.org", "@type": "WebSite", "@id": D + "/#website", "url": D + "/", "name": BIZ["name"], "publisher": {"@id": D + "/#business"}}, faq_schema(HOME_FAQS)]
-    h = head(R, "Roofers Dublin, Meath, Louth & Wicklow | Nationwide | Right Choice Roofing & Chimneys",
-             "Trusted roofing & chimney specialists serving Dublin, Meath, Louth, Wicklow & nationwide. Roof repairs, new roofs, chimney repairs, flat roofs & leadwork. 5★ from 96 Google reviews. Free quotes.", "", schemas)
+    h = head(R, "Roofers Dublin, Meath, Louth & Wicklow | Right Choice Roofing & Chimneys",
+             "Trusted roofing & chimney specialists serving Dublin, Meath, Louth & Wicklow. Roof repairs, new roofs, chimney repairs, flat roofs & leadwork. 5★ from 96 Google reviews. Free quotes.", "", schemas)
     town_chips = "".join(f'<a href="{L(R, "roofers-" + t["slug"])}">{e(t["name"])}</a>' for t in TOWNS)
     body = f"""
-{phero(R, None, "Roofing &amp; Chimney Specialists <em>Nationwide</em>", "Roof repairs, full re-roofs, chimney rebuilds, flat roofs and leadwork — honest, reliable work from a trusted team serving Dublin, Meath, Louth, Westmeath, Wicklow, Kildare, Carlow, Cavan, Wexford &amp; beyond.", "onsite", quote_card("Get your free quote", "Tell us about your roof or chimney and we'll get straight back to you.", hlevel="h2"), home=True)}
+{phero(R, None, "Roofing &amp; Chimney Specialists in <em>Dublin, Meath, Louth &amp; Wicklow</em>", "Roof repairs, full re-roofs, chimney rebuilds, flat roofs and leadwork — honest, reliable work from a trusted team serving Dublin, Meath, Louth and Wicklow.", "onsite", quote_card("Get your free quote", "Tell us about your roof or chimney and we'll get straight back to you.", hlevel="h2"), home=True)}
 <section id="services"><div class="wrap">
  <div class="head"><div><span class="eyebrow">What we do</span><h2>Complete roofing &amp; chimney services</h2></div><p class="lead" style="max-width:480px;margin:0">One trusted team for everything roof and chimney — repairs, replacements and restoration.</p></div>
  <div class="grid g3">{svc_cards(R, only=[s["slug"] for s in SERVICES[:6]])}</div>
  <p class="also center">Roof leaking after a storm? See <a href="{L(R, 'storm-emergency-repairs')}">storm &amp; emergency roof repairs</a>.</p>
 </div></section>
-{why_split(R, "Leinster and nationwide")}
+{why_split(R, "Dublin, Meath, Louth and Wicklow")}
 <section class="bg-2" id="work"><div class="wrap">
  <div class="head"><div><span class="eyebrow">Our work</span><h2>Recent jobs</h2></div><a class="btn btn-outline" href="{L(R, 'our-work')}">View all projects</a></div>
  {gallery(R, ["progress", "slate", "chimney", "repairs", "grp", "felt", "flat", "onsite"])}
 </div></section>
 {reviews_block(R)}
 <section id="areas"><div class="wrap">
- <div class="center" style="margin-bottom:44px"><span class="eyebrow">Areas we cover</span><h2>Roofers serving nationwide</h2><p class="lead">With 3–4 vans on the road daily, we cover Dublin, Meath, Louth and Wicklow — plus {OTHER_AREAS}.</p></div>
+ <div class="center" style="margin-bottom:44px"><span class="eyebrow">Areas we cover</span><h2>Roofers serving Dublin, Meath, Louth &amp; Wicklow</h2><p class="lead">With 3–4 vans on the road daily, we cover Dublin, Meath, Louth and Wicklow.</p></div>
  <div class="areas">{areas_grid(R)}</div>
  <div class="chips" style="justify-content:center;margin-top:34px">{town_chips}</div>
 </div></section>
@@ -390,7 +418,7 @@ def build_service(s):
     blocks = list(s["body"])
     blocks.insert(3, ("img", s["img2"]))
     blocks.append(("h2", f"{s['name']} near you"))
-    blocks.append(("p", f"We carry out {s['kw']} right across Dublin, Meath, Louth, Westmeath, Wicklow, Kildare, Carlow, Cavan and Wexford, and nationwide on request."))
+    blocks.append(("p", f"We carry out {s['kw']} right across Dublin, Meath, Louth and Wicklow."))
     blocks.append(("html", f'<div class="chips">{area_links}</div>'))
     side_links = [(x["name"], L(R, x["slug"])) for x in SERVICES]
     body = phero(R, crumbs, e(s["h1"]), e(s["sub"]), s["img"], quote_card("Free quote for " + s["name"].lower().split(" (")[0], "No call-out charge. We'll get straight back to you.", service="")) + \
@@ -402,15 +430,15 @@ def build_service(s):
 def build_areas_index():
     R = "../"
     crumbs = [("Home", ""), ("Areas", "areas")]
-    h = head(R, "Areas We Cover | Roofers Nationwide — Dublin, Meath, Louth, Wicklow & More",
-             "Right Choice Roofing & Chimneys serve Dublin, Meath, Louth, Westmeath, Wicklow, Kildare, Carlow, Cavan, Wexford and nationwide. Find your local roofer.", "areas", [biz_schema(), crumbs_schema(crumbs)])
+    h = head(R, "Areas We Cover | Roofers in Dublin, Meath, Louth & Wicklow",
+             "Right Choice Roofing & Chimneys serve Dublin, Meath, Louth and Wicklow. Find your local roofer.", "areas", [biz_schema(), crumbs_schema(crumbs)])
     sections = ""
     for c in COUNTIES:
         chips = "".join(f'<a href="{L(R, "roofers-" + t)}">{e(TWN[t]["name"])}</a>' for t in c["towns"])
         combos = "".join(f'<a href="{L(R, x + "-" + c["slug"])}">{e(SVC[x]["name"].split(" (")[0])} {c["name"]}</a>' for x in COMBO_SERVICES)
         sections += f'<div style="padding:34px 0;border-bottom:1px solid var(--line)"><h2 style="font-size:1.7rem"><a href="{L(R, "roofers-" + c["slug"])}" style="color:inherit;text-decoration:none">Roofers in {c["name"]}</a></h2><p>{e(c["blurb"])}</p><div class="chips" style="margin-bottom:12px">{chips}</div><div class="chips">{combos}</div></div>'
-    body = phero(R, crumbs, "Areas We Cover", f"Local roofing and chimney specialists for Dublin, Meath, Louth and Wicklow — plus {OTHER_AREAS}.", "onsite") + \
-        f'<section><div class="wrap"><div class="areas">{areas_grid(R)}</div>{sections}<p class="also">Not listed? We also travel to {OTHER_AREAS}. <a href="tel:{BIZ["phone_intl"]}">Call {BIZ["phone"]}</a> and we\'ll tell you straight away.</p></div></section>'
+    body = phero(R, crumbs, "Areas We Cover", "Local roofing and chimney specialists for Dublin, Meath, Louth and Wicklow.", "onsite") + \
+        f'<section><div class="wrap"><div class="areas">{areas_grid(R)}</div>{sections}<p class="also">Not sure if we cover your area? <a href="tel:{BIZ["phone_intl"]}">Call {BIZ["phone"]}</a> and we\'ll tell you straight away.</p></div></section>'
     write("areas", h + header(R) + body + footer(R), "0.8")
 
 def build_county(c):
@@ -538,12 +566,74 @@ def build_contact():
  <a class="ccard" href="https://wa.me/{BIZ['wa_intl']}"><span class="ic wa">{I['wa']}</span><div><small>WhatsApp (send us photos)</small><b>{BIZ['wa']}</b></div></a>
  <a class="ccard" href="mailto:{BIZ['email']}"><span class="ic">{I['mail']}</span><div><small>Email</small><b>{BIZ['email']}</b></div></a>
  <a class="ccard" href="{BIZ['google']}" target="_blank" rel="noopener"><span class="ic">{I['g']}</span><div><small>5.0 ★ · {BIZ['reviews']} reviews</small><b>Find us on Google</b></div></a>
- <div class="ccard"><span class="ic">{I['pin']}</span><div><small>Areas</small><b>Nationwide</b><small>{' · '.join(ALL_AREAS)}</small></div></div>
+ <div class="ccard"><span class="ic">{I['pin']}</span><div><small>Areas we cover</small><b>{' · '.join(ALL_AREAS)}</b></div></div>
 </div>"""
-    body = phero(R, crumbs, "Get a Free Quote", "Call, text, WhatsApp or send the form — we'll get back to you as soon as we can.", "onsite", quote_card("Request a free quote", "Fill this in and send it straight to us by WhatsApp or email.")) + \
+    body = phero(R, crumbs, "Get a Free Quote", "Call, text, WhatsApp or send the form — we'll get back to you as soon as we can.", "onsite", quote_card("Request a free quote", "Fill this in and we'll get straight back to you.")) + \
         f'<section><div class="wrap"><div class="center" style="margin-bottom:40px"><span class="eyebrow">Get in touch</span><h2>Talk to Right Choice</h2><p class="lead">The quickest way to reach us is a call or text. For leaks and damage, a WhatsApp photo helps us bring the right materials.</p></div>{cards}</div></section>' + \
         faq_block(HOME_FAQS)
     write("contact", h + header(R) + body + footer(R), "0.7")
+
+def simple_hero(R, crumbs, h1, sub=""):
+    """Plain dark hero without the quote form, for policy-type pages."""
+    return f"""<section class="hero-simple"><div class="wrap">{crumbs_html(R, crumbs)}<h1>{h1}</h1>{f'<p>{sub}</p>' if sub else ''}</div></section>"""
+
+def build_privacy():
+    R = "../"
+    crumbs = [("Home", ""), ("Privacy policy", "privacy-policy")]
+    h = head(R, "Privacy Policy", f"How {BIZ['name']} uses the details you send through our quote form, and how we use cookies.", "privacy-policy", [crumbs_schema(crumbs)])
+    who = f"{e(BIZ['name'])}" + (f", based in {e(base_place())}" if base_place() else "")
+    prose = f"""<p><em>Last updated: {datetime.date.today().strftime('%-d %B %Y')}</em></p>
+<p>This policy explains what personal information {who} (“we”, “us”) collects through this website, why we collect it, how long we keep it, and the choices you have. If you have any questions, email <a href="mailto:{BIZ['email']}">{BIZ['email']}</a> or call <a href="tel:{BIZ['phone_intl']}">{BIZ['phone']}</a>.</p>
+
+<h2>What our quote form collects</h2>
+<p>When you send a quote request we receive:</p>
+<ul class="plain"><li>your name</li><li>your phone number</li><li>your town or area (optional)</li><li>the type of job you need (optional)</li><li>any details you type in (optional)</li><li>the page of our website you sent the form from</li></ul>
+<p>The form is delivered to our email inbox by a form-handling service (Web3Forms), and our email is hosted by Google (Gmail). Both process the information only to deliver it to us.</p>
+<p>If you choose to contact us by WhatsApp, phone or email instead, we receive whatever you send us that way. WhatsApp is run by Meta and its own privacy policy applies.</p>
+
+<h2>Why we use it</h2>
+<p>We use your details only to respond to your enquiry: to call or message you back, arrange a visit, and give you a quote. If you go ahead with the work, we use them to carry out the job and handle invoicing. The legal basis is taking steps at your request before entering into a contract with you, and our legitimate interest in replying to enquiries.</p>
+<p>We never sell your details or use them for unrelated marketing, and we don't add you to a mailing list.</p>
+
+<h2>How long we keep it</h2>
+<p>If no work goes ahead, we delete your enquiry within 12 months of your last contact with us. If we do work for you, we keep your details for as long as needed for the job and any guarantee, and for as long as Irish tax law requires us to keep business records (normally 6 years).</p>
+
+<h2>Cookies, Google Analytics and Google Ads</h2>
+<p>When you first visit, we ask whether you accept cookies.</p>
+<ul class="plain"><li><b>If you accept</b>, we use Google Analytics to see how visitors use the site (for example which pages are visited and whether a quote request was sent), and Google Ads cookies to measure whether our adverts lead to enquiries or calls. These set cookies such as <code>_ga</code>, <code>_ga_*</code> and <code>_gcl_au</code>.</li>
+<li><b>If you decline</b>, no Google Analytics or Google Ads cookies are set.</li></ul>
+<p>We store your choice in your browser so we don't have to ask on every page. You can change your mind at any time using the <button type="button" class="linkish" data-cookie-settings>Cookie settings</button> link at the bottom of every page.</p>
+<p>The site also loads its fonts from Google Fonts, which means your browser connects to Google's servers to download them. This does not set cookies.</p>
+
+<h2>Your rights</h2>
+<p>You can ask us for a copy of the information we hold about you, ask us to correct it, or ask us to delete it. Just email <a href="mailto:{BIZ['email']}">{BIZ['email']}</a>. If you're unhappy with how we've handled your information, you can complain to the Data Protection Commission at <a href="https://www.dataprotection.ie" target="_blank" rel="noopener">dataprotection.ie</a>.</p>"""
+    body = simple_hero(R, crumbs, "Privacy Policy", "What we collect, why, and the cookie choices you have.") + \
+        f'<section><div class="wrap narrow"><div class="prose">{prose}</div></div></section>'
+    write("privacy-policy", h + header(R) + body + footer(R), "0.3")
+
+def build_thank_you():
+    """Shown after a quote request sends. No menu links; not in the sitemap; noindex."""
+    R = "../"
+    h = head(R, "Thank You", "Thanks for your quote request.", "thank-you", [], noindex=True)
+    body = f"""<header class="site ty-head"><div class="wrap"><span class="logo"><img src="{R}img/logo-header.webp" alt="{e(BIZ['name'])}" width="440" height="212"></span></div></header>
+<main id="main" class="ty">
+ <div class="ty-card">
+  <span class="ty-ic">{I['check']}</span>
+  <h1>Thanks, we've got your request.</h1>
+  <p>We'll call you back shortly.</p>
+  <p class="ty-urgent">Urgent? Call <a href="tel:{BIZ['phone_intl']}">{BIZ['phone']}</a>.</p>
+  <a class="btn btn-amber btn-lg" href="tel:{BIZ['phone_intl']}">{I['phone']} Call {BIZ['phone']}</a>
+ </div>
+</main>
+<footer class="site ty-foot"><div class="wrap">{nap()}<div class="base"><span>© <span id="yr">{datetime.date.today().year}</span> {e(BIZ['name'])}. · <a href="{L(R, 'privacy-policy')}">Privacy policy</a> · <button type="button" class="linkish" data-cookie-settings>Cookie settings</button></span></div></div></footer>
+{cookie_banner(R)}
+<script src="{R}js/main.js?v={VER}" defer></script>
+</body>
+</html>
+"""
+    path = os.path.join(ROOT, "thank-you", "index.html")
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh: fh.write(h + body)
 
 def build_404():
     R = "/"
@@ -572,5 +662,5 @@ if __name__ == "__main__":
     for c in COUNTIES:
         for sv in COMBO_SERVICES: build_combo(sv, c)
     for t in TOWNS: build_town(t)
-    build_work(); build_contact(); build_404(); build_meta()
+    build_work(); build_contact(); build_privacy(); build_thank_you(); build_404(); build_meta()
     print(f"Built {len(PAGES)} pages + 404, sitemap, robots")

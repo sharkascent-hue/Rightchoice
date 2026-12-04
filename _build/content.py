@@ -13,7 +13,16 @@ BIZ = {
     "reviews": 96,
     "rating": "5.0",
     "google": "https://share.google/m3kYdlzrAce4MKZKf",
+    # Town/county the business is based in, shown in the footer and schema. Leave "" to hide.
+    "base_town": "",
+    "base_county": "",
 }
+
+# Tracking. Paste the IDs in and rebuild; leave "" to switch that tag off.
+GA4_ID = ""            # e.g. "G-XXXXXXXXXX"
+ADS_ID = ""            # e.g. "AW-123456789"
+ADS_LEAD_LABEL = ""    # optional Google Ads conversion label for form leads, e.g. "AbCdEfGh123"
+ADS_CALL_LABEL = ""    # optional Google Ads conversion label for phone taps
 
 # image key -> (file, alt, w, h)
 IMG = {
@@ -59,7 +68,7 @@ SERVICES = [
     "short": "Leaks, slipped slates, broken tiles and worn ridges fixed properly — not patched and forgotten.",
     "bullets": ["Roof leaks traced & fixed", "Slipped & missing slates", "Broken or cracked tiles", "Ridge & hip re-bedding", "Valley repairs", "Dry verge & bargeboards"],
     "title": "Roof Repairs | Leaks, Slates & Tiles Fixed | Free Quotes",
-    "h1": "Roof Repairs Done Right, First Time",
+    "h1": "Roof Repairs in Dublin, Meath, Louth & Wicklow",
     "sub": "Leaking roof, slipped slates or a ridge that's come loose? We find the real cause, fix it properly and give you a straight price up front.",
     "body": [
       ("h2", "Fast, honest roof repairs"),
@@ -107,7 +116,7 @@ SERVICES = [
     "short": "Repointing, rebuilds, flaunching, caps, cowls and lead flashing to stop damp and keep your chimney safe.",
     "bullets": ["Chimney repointing", "Full & partial rebuilds", "Re-rendering", "Flaunching & pots", "Caps & cowls", "Chimney leadwork"],
     "title": "Chimney Repairs, Rebuilds & Repointing | Free Quotes",
-    "h1": "Chimney Repairs, Repointing & Rebuilds",
+    "h1": "Chimney Repairs in Dublin, Meath, Louth & Wicklow",
     "sub": "Chimneys take more weather than any other part of the house. We repair, repoint, render and rebuild chimneys so they're safe, sound and dry.",
     "body": [
       ("h2", "Chimney specialists — it's in our name"),
@@ -302,8 +311,7 @@ COUNTIES = [
 ]
 CTY = {c["slug"]: c for c in COUNTIES}
 
-OTHER_AREAS = "Westmeath, Kildare, Carlow, Cavan, Wexford and nationwide on request"
-ALL_AREAS = ["Dublin", "Meath", "Louth", "Westmeath", "Wicklow", "Kildare", "Carlow", "Cavan", "Wexford"]
+ALL_AREAS = ["Dublin", "Meath", "Louth", "Wicklow"]
 
 # ---------------------------------------------------------------- TOWNS
 TOWNS = [
@@ -398,7 +406,7 @@ TWN = {t["slug"]: t for t in TOWNS}
 HOME_FAQS = [
   ("Do you give free quotes?", "Yes — all quotes are free and there's no call-out charge for a quote. We'll assess the work and give you a clear, honest price."),
   ("Are you insured?", "Yes, we carry public-liability insurance on every job. We're happy to confirm our cover before we start."),
-  ("What areas do you cover?", "We cover Dublin, Meath, Louth, Westmeath, Wicklow, Kildare, Carlow, Cavan and Wexford — and nationwide on request. Not sure if we reach you? Just ask."),
+  ("What areas do you cover?", "We cover Dublin, Meath, Louth and Wicklow. Not sure if we reach you? Just ask."),
   ("Do you do emergency repairs?", "Yes. For storm damage, leaks or slipped slates we respond as fast as we can to make your roof safe and watertight."),
   ("Can you repair just my chimney?", "Absolutely — chimney repairs, repointing, rebuilds, caps and flashing are a big part of what we do, with or without roof work."),
   ("How soon can you start?", "It depends on the weather and the size of the job, but we'll always give you a realistic timeframe when we quote. Emergencies are prioritised."),

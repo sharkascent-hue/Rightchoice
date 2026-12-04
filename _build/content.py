@@ -22,7 +22,7 @@ BIZ = {
 GA4_ID = "G-Z8VTYZRC29"            # e.g. "G-XXXXXXXXXX"
 ADS_ID = "AW-17962272280"            # e.g. "AW-123456789"
 ADS_LEAD_LABEL = "AFLnCPPeiMUdEJiMivVC"    # optional Google Ads conversion label for form leads, e.g. "AbCdEfGh123"
-ADS_CALL_LABEL = ""    # optional Google Ads conversion label for phone taps
+ADS_CALL_LABEL = "itnnCLqqg8UdEJiMivVC"    # optional Google Ads conversion label for phone taps
 
 # image key -> (file, alt, w, h)
 IMG = {

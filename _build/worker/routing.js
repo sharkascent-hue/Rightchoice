@@ -11,7 +11,7 @@ function longest(list, s) { let b = ""; for (const x of list) if (s.includes(x) 
 function guess(path) {
   const s = path.replace(/[^a-z0-9]+/g, "-");
   const svc = /chimney/.test(s) ? "chimney-repairs" : /flat|grp|fibreglass|fiberglass|felt/.test(s) ? "flat-roofs"
-    : /new-roof|re-roof|reroof|slat|tiling|replacement/.test(s) ? "new-roofs" : /gutter|fascia|soffit/.test(s) ? "fascia-soffit-guttering"
+    : /new-roof|re-roof|reroof|slat|tiling|replacement/.test(s) ? "new-roofs"
     : /lead|flashing/.test(s) ? "leadwork-flashing" : /storm|emergency/.test(s) ? "storm-emergency-repairs" : /repair|leak/.test(s) ? "roof-repairs" : "";
   const place = longest(PLACES, s);
   if (place && svc && COUNTIES.includes(place) && FILES["/" + svc + "-" + place + "/index.html"]) return "/" + svc + "-" + place + "/";
@@ -19,6 +19,7 @@ function guess(path) {
   if (page) return "/" + page + "/";
   if (place) return (svc && COUNTIES.includes(place) && FILES["/" + svc + "-" + place + "/index.html"]) ? "/" + svc + "-" + place + "/" : "/roofers-" + place + "/";
   if (svc) return "/" + svc + "/";
+  if (/gutter|fascia|soffit|downpipe|clean|moss/.test(s)) return "/services/";
   if (/contact|quote|enquir/.test(s)) return "/contact/";
   if (/privacy|cookie|gdpr/.test(s)) return "/privacy-policy/";
   if (/gallery|our-work|project|portfolio/.test(s)) return "/our-work/";

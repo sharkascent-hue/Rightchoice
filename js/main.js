@@ -19,6 +19,10 @@
     var a=ev.target.closest&&ev.target.closest('a[href^="tel:"]');
     if(a)track('phone_call_click',{link_url:a.getAttribute('href'),page_location:location.href},T.callLabel);
   });
+  // Thank-you page: fire generate_lead once, only when we arrived from a successful form send
+  try{var pending=sessionStorage.getItem('rc_lead');
+    if(pending&&/^\/thank-you\/?$/.test(location.pathname)){sessionStorage.removeItem('rc_lead');track('generate_lead',JSON.parse(pending),T.leadLabel)}
+  }catch(e){}
   var ck=document.querySelector('.cookie');
   function getC(){try{return localStorage.getItem('rc_consent')}catch(e){return null}}
   function setC(v){
@@ -57,7 +61,11 @@
         .then(function(res){
           if(!res.success)throw new Error(res.message||'failed');
           label.textContent='Sent ✓';
-          track('generate_lead',{form_location:location.pathname,service:d.get('service')||'',area:d.get('area')||''},T.leadLabel,function(){location.href='/thank-you/'});
+          // The lead event is fired on the thank-you page (below) so it isn't lost when this page unloads
+          var lead={form_location:location.pathname,service:d.get('service')||'',area:d.get('area')||''},stored=false;
+          try{sessionStorage.setItem('rc_lead',JSON.stringify(lead));stored=true}catch(e){}
+          if(stored)location.href='/thank-you/';
+          else track('generate_lead',lead,T.leadLabel,function(){location.href='/thank-you/'});
         })
         .catch(function(){
           err.innerHTML='Sorry, that didn’t send. Please call <a href="tel:+353858625446">085 862 5446</a> or use WhatsApp.';

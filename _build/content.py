@@ -19,7 +19,7 @@ BIZ = {
 }
 
 # Tracking. Paste the IDs in and rebuild; leave "" to switch that tag off.
-GA4_ID = ""            # e.g. "G-XXXXXXXXXX"
+GA4_ID = "G-Z8VTYZRC29"            # e.g. "G-XXXXXXXXXX"
 ADS_ID = ""            # e.g. "AW-123456789"
 ADS_LEAD_LABEL = ""    # optional Google Ads conversion label for form leads, e.g. "AbCdEfGh123"
 ADS_CALL_LABEL = ""    # optional Google Ads conversion label for phone taps

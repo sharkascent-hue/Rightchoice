@@ -615,14 +615,14 @@ def build_thank_you():
     """Shown after a quote request sends. No menu links; not in the sitemap; noindex."""
     R = "/"
     h = head(R, "Thank You", "Thanks for your quote request.", "thank-you", [], noindex=True)
-    body = f"""<header class="site ty-head"><div class="wrap"><span class="logo"><img src="{R}img/logo-header.webp" alt="{e(BIZ['name'])}" width="440" height="212"></span></div></header>
+    body = f"""<header class="site ty-head"><div class="wrap"><a class="logo" href="/" aria-label="{e(BIZ['name'])} home"><img src="{R}img/logo-header.webp" alt="{e(BIZ['name'])}" width="440" height="212"></a></div></header>
 <main id="main" class="ty">
  <div class="ty-card">
   <span class="ty-ic">{I['check']}</span>
   <h1>Thanks, we've got your request.</h1>
   <p>We'll call you back shortly.</p>
   <p class="ty-urgent">Urgent? Call <a href="tel:{BIZ['phone_intl']}">{BIZ['phone']}</a>.</p>
-  <a class="btn btn-amber btn-lg" href="tel:{BIZ['phone_intl']}">{I['phone']} Call {BIZ['phone']}</a>
+  <div class="ty-btns"><a class="btn btn-amber btn-lg" href="tel:{BIZ['phone_intl']}">{I['phone']} Call {BIZ['phone']}</a><a class="btn btn-outline btn-lg" href="/">Back to homepage</a></div>
  </div>
 </main>
 <footer class="site ty-foot"><div class="wrap">{nap()}<div class="base"><span>© <span id="yr">{datetime.date.today().year}</span> {e(BIZ['name'])}. · <a href="{L(R, 'privacy-policy')}">Privacy policy</a> · <button type="button" class="linkish" data-cookie-settings>Cookie settings</button></span></div></div></footer>

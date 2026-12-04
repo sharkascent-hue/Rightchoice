@@ -450,3 +450,5 @@ footer.site .linkish{color:#a9b8d3;text-decoration:none}footer.site .linkish:hov
   .ty-foot .nap{align-items:center}
   .hero-simple{padding:36px 0 32px}
 }
+.ty-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+@media (max-width:760px){.ty-btns .btn{width:100%}}

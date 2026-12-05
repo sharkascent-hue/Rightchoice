@@ -235,6 +235,7 @@ def quote_card(heading="Get your free quote", sub="Tell us about the job and we'
   <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
   <div class="row row-tel"><div><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" placeholder="Your name" required></div>
   <div><label for="q-phone">Phone</label><div class="tel"><span class="cc" aria-hidden="true">+353</span><input id="q-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="85 123 4567" aria-label="Phone number, after +353" required></div></div></div>
+  <div><label for="q-email">Email (optional)</label><input id="q-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@example.com"></div>
   <div class="row"><div><label for="q-area">Town / area</label><input id="q-area" name="area" value="{e(area)}" placeholder="e.g. Swords" autocomplete="address-level2"></div>
   <div><label for="q-svc">What do you need?</label><select id="q-svc" name="service"><option value="">Choose…</option>{opts}</select></div></div>
   <div><label for="q-det">Details (optional)</label><textarea id="q-det" name="details" rows="2" placeholder="e.g. leak above the back bedroom after the storm"></textarea></div>

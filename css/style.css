@@ -458,3 +458,5 @@ footer.site .linkish{color:#a9b8d3;text-decoration:none}footer.site .linkish:hov
 }
 .ty-btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
 @media (max-width:760px){.ty-btns .btn{width:100%}}
+/* very small phones: let the long submit label wrap instead of pushing the form wider than its card */
+@media (max-width:360px){.form .row,.form .row-tel{grid-template-columns:1fr}.btn-submit{white-space:normal;min-width:0;max-width:100%;text-align:center;line-height:1.25;padding-left:.8em;padding-right:.8em}}

@@ -588,7 +588,7 @@ def build_privacy():
 
 <h2>What our quote form collects</h2>
 <p>When you send a quote request we receive:</p>
-<ul class="plain"><li>your name</li><li>your phone number</li><li>your town or area (optional)</li><li>the type of job you need (optional)</li><li>any details you type in (optional)</li><li>the page of our website you sent the form from</li></ul>
+<ul class="plain"><li>your name</li><li>your phone number</li><li>your email address (optional)</li><li>your town or area (optional)</li><li>the type of job you need (optional)</li><li>any details you type in (optional)</li><li>the page of our website you sent the form from</li></ul>
 <p>The form is delivered to our email inbox by a form-handling service (Web3Forms), and our email is hosted by Google (Gmail). Both process the information only to deliver it to us.</p>
 <p>If you choose to contact us by WhatsApp, phone or email instead, we receive whatever you send us that way. WhatsApp is run by Meta and its own privacy policy applies.</p>
 

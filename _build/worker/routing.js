@@ -1,4 +1,3 @@
-
 // ---- routing: canonical host/https, tidy URLs, and old (pre-rebuild WordPress) links sent to the closest new page
 const PAGES = Object.keys(FILES).filter(k => k.endsWith("/index.html") && k !== "/index.html").map(k => k.slice(1, -11)).filter(s => s !== "thank-you");
 const PLACES = PAGES.filter(s => s.startsWith("roofers-")).map(s => s.slice(8));
@@ -11,6 +10,7 @@ function longest(list, s) { let b = ""; for (const x of list) if (s.includes(x) 
 function guess(path) {
   const s = path.replace(/[^a-z0-9]+/g, "-");
   const svc = /chimney/.test(s) ? "chimney-repairs" : /flat|grp|fibreglass|fiberglass|felt/.test(s) ? "flat-roofs"
+    : /gutter|fascia|facia|soffit|downpipe|down-pipe|bargeboard|barge-board|roofline|upvc/.test(s) ? "fascia-soffit-guttering"
     : /new-roof|re-roof|reroof|slat|tiling|replacement/.test(s) ? "new-roofs"
     : /lead|flashing/.test(s) ? "leadwork-flashing" : /storm|emergency/.test(s) ? "storm-emergency-repairs" : /repair|leak/.test(s) ? "roof-repairs" : "";
   const place = longest(PLACES, s);
@@ -19,7 +19,7 @@ function guess(path) {
   if (page) return "/" + page + "/";
   if (place) return (svc && COUNTIES.includes(place) && FILES["/" + svc + "-" + place + "/index.html"]) ? "/" + svc + "-" + place + "/" : "/roofers-" + place + "/";
   if (svc) return "/" + svc + "/";
-  if (/gutter|fascia|soffit|downpipe|clean|moss/.test(s)) return "/services/";
+  if (/clean|moss/.test(s)) return "/services/";
   if (/contact|quote|enquir/.test(s)) return "/contact/";
   if (/privacy|cookie|gdpr/.test(s)) return "/privacy-policy/";
   if (/gallery|our-work|project|portfolio/.test(s)) return "/our-work/";
@@ -44,7 +44,11 @@ export default {
     // tidy: lower-case, drop WordPress-style index.php prefix, index files, /amp and /feed endings
     let l = p.toLowerCase().replace(/^\/index\.php(?=\/|$)/, "").replace(/\/index\.(html?|php)$/, "/").replace(/\/(amp|feed)\/?$/, "/");
     if (!l.startsWith("/")) l = "/" + l;
-    if (JUNK.test(l)) return serve("/404.html", url, 404);
+    // old WordPress / Yoast sitemap names -> sitemap index pointing at the real sitemap
+    if (/^\/([a-z0-9_-]*sitemap[a-z0-9_-]*)\.xml$/.test(l)) return new Response(
+      '<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><sitemap><loc>' + origin + '/sitemap.xml</loc></sitemap></sitemapindex>\n',
+      { status: 200, headers: { "content-type": "application/xml", "cache-control": "public, max-age=3600" } });
+    if (JUNK.test(l) || l.includes("*") || /^\/wp-[^/]*\.php$/.test(l) || (/^\/wp-content(\/|$)/.test(l) && !ASSET_EXT.test(l))) return serve("/404.html", url, 404);
     if (FILES[l] && !l.endsWith("/index.html")) return go(l);
     const dir = l.endsWith("/") ? l : l + "/";
     if (FILES[dir + "index.html"] && !(ASSET_EXT.test(l))) return go(dir);

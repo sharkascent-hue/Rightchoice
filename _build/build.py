@@ -57,7 +57,7 @@ def biz_schema():
         "@context": "https://schema.org", "@type": "RoofingContractor", "@id": D + "/#business",
         "name": BIZ["name"], "url": D + "/", "telephone": BIZ["phone_intl"], "email": BIZ["email"],
         "logo": D + "/img/logo.png", "image": [D + "/img/og.jpg", D + "/img/" + IMG["progress"][0]],
-        "priceRange": "€€", "description": "Roofing and chimney specialists serving Dublin, Meath, Louth and Wicklow. Roof repairs, new roofs, chimney repairs and rebuilds, flat roofs and leadwork. Fully insured, free quotes.",
+        "priceRange": "€€", "description": "Roofing and chimney specialists serving Dublin, Meath, Louth and Wicklow. Roof repairs, new roofs, chimney repairs and rebuilds, flat roofs, leadwork, fascia, soffit and guttering. Fully insured, free quotes.",
         "areaServed": [{"@type": "AdministrativeArea", "name": f"County {c['name']}"} for c in COUNTIES],
         "address": {k: v for k, v in {"@type": "PostalAddress", "addressLocality": BIZ["base_town"], "addressRegion": f"Co. {BIZ['base_county']}" if BIZ["base_county"] else "", "addressCountry": "IE"}.items() if v},
         "knowsAbout": [s["name"] for s in SERVICES],
@@ -400,7 +400,7 @@ def build_services_index():
     R = "/"
     crumbs = [("Home", ""), ("Services", "services")]
     h = head(R, "Roofing & Chimney Services | Repairs, Re-Roofs, Flat Roofs",
-             "All our roofing and chimney services: roof repairs, new roofs, chimney repairs & rebuilds, GRP flat roofs, leadwork and emergency storm repairs.", "services",
+             "All our roofing and chimney services: roof repairs, new roofs, chimney repairs & rebuilds, GRP flat roofs, leadwork, fascia, soffit & guttering and emergency storm repairs.", "services",
              [biz_schema(), crumbs_schema(crumbs)])
     body = phero(R, crumbs, "Roofing &amp; Chimney Services", "From a single slipped slate to a complete new roof — everything your roof and chimney needs, done properly by one trusted team.", "felt") + \
         f'<section><div class="wrap"><div class="grid g3">{svc_cards(R)}</div></div></section>' + steps_block()
@@ -454,15 +454,15 @@ def build_county(c):
         ("Are you insured?", "Yes — we carry public-liability insurance on every job and are happy to confirm cover before we start."),
         (f"Do you do emergency roof repairs in {n}?", f"Yes. For storm damage, leaks and slipped slates in {n} we respond as quickly as possible to make the roof safe and watertight."),
     ]
-    desc = f"Trusted roofers in {n}: roof repairs, new roofs, chimney repairs, flat roofs & leadwork. 5★ from {BIZ['reviews']} Google reviews. Fully insured, free quotes. Call {BIZ['phone']}."
+    desc = f"Trusted roofers in {n}: roof repairs, new roofs, chimney repairs, flat roofs, leadwork & guttering. 5★ from {BIZ['reviews']} Google reviews. Fully insured, free quotes. Call {BIZ['phone']}."
     schemas = [biz_schema(), crumbs_schema(crumbs), service_schema(f"Roofing contractor in County {n}", slug, [f"County {n}"] + [TWN[t]["name"] for t in c["towns"]], desc), faq_schema(faqs)]
-    h = head(R, f"Roofers {n} | Roof Repairs, Chimneys & Flat Roofs | Free Quotes", desc, slug, schemas)
+    h = head(R, f"Roofers {n} | Roof & Chimney Repairs, Flat Roofs | Free Quotes", desc, slug, schemas)
     intro = "".join(f"<p>{e(p)}</p>" for p in c["intro"])
     combos = "".join(f'<li><a href="{L(R, x + "-" + c["slug"])}">{e(SVC[x]["name"].split(" (")[0])} {n}</a></li>' for x in COMBO_SERVICES)
     svc_grid = svc_cards(R, link_fn=lambda s: L(R, s["slug"] + "-" + c["slug"]) if s["slug"] in COMBO_SERVICES else L(R, s["slug"]),
                          title_fn=lambda s: (s["name"].split(" (")[0] + " " + n) if s["slug"] in COMBO_SERVICES else s["name"], only=[s["slug"] for s in SERVICES[:6]])
     towns = "".join(f'<a class="area" href="{L(R, "roofers-" + t)}"><span class="pin">{I["pin"]}</span><h3>{e(TWN[t]["name"])}</h3><p>{e(", ".join(TWN[t]["near"][:3]))} &amp; nearby</p><span class="more">Roofer {e(TWN[t]["name"])}</span></a>' for t in c["towns"])
-    body = phero(R, crumbs, f"Roofers in {n} — Roofing &amp; Chimney Specialists", f"Roof repairs, new roofs, chimney repairs, flat roofs and leadwork across County {n}. Fully insured, honest prices and free written quotes.", c["img"],
+    body = phero(R, crumbs, f"Roofers in {n} — Roofing &amp; Chimney Specialists", f"Roof repairs, new roofs, chimney repairs, flat roofs, leadwork, fascia and gutters across County {n}. Fully insured, honest prices and free written quotes.", c["img"],
                  quote_card(f"Free roofing quote in {n}", "No call-out charge. We'll get straight back to you.", area=f"Co. {n}")) + \
         f'<section><div class="wrap content"><div class="prose"><span class="eyebrow">Local roofers in Co. {n}</span><h2>Your local roofing team in {n}</h2>{intro}' + \
         f'<h2>Roofing services in {n}</h2><ul class="check">' + "".join(f"<li>{e(s['name'])}</li>" for s in SERVICES) + "</ul>" + \
@@ -486,7 +486,7 @@ def build_combo(sv, c):
     faqs = s["faqs"][:3] + [c["faqs"][0], (f"Do you give free quotes for {s['kw']} in {n}?", f"Yes — free written quotes anywhere in County {n}, with no call-out charge.")]
     desc = f"{sname} in {n} — {s['short']} Covering {', '.join(town_names[:4])} & all of Co. {n}. 5★ Google rated, fully insured. Free quotes: {BIZ['phone']}."
     schemas = [biz_schema(), crumbs_schema(crumbs), service_schema(f"{sname} in County {n}", slug, [f"County {n}"] + town_names, s["short"]), faq_schema(faqs)]
-    h = head(R, f"{sname} {n} | {s['bullets'][0]} & More | Free Quotes", desc[:300], slug, schemas)
+    h = head(R, s["combo_title"].format(n=n) if s.get("combo_title") else f"{sname} {n} | {s['bullets'][0]} & More | Free Quotes", desc[:300], slug, schemas)
     checklist = next(v for k, v in s["body"] if k == "check")
     towns = "".join(f'<a href="{L(R, "roofers-" + t)}">{e(TWN[t]["name"])}</a>' for t in c["towns"])
     others = [(f"{SVC[x]['name'].split(' (')[0]} {n}", L(R, x + "-" + c["slug"])) for x in COMBO_SERVICES] + [(f"All roofing in {n}", L(R, "roofers-" + c["slug"]))]
@@ -521,8 +521,8 @@ def build_town(t):
         (f"How much does a roof repair cost in {n}?", "Every roof is different, so we inspect first and then give you a free, fixed written quote — no call-out charge and no hidden extras."),
         (f"Can you come out quickly in {n}?", f"Yes. Leaks and storm damage are prioritised. Call {BIZ['phone']} or WhatsApp {BIZ['wa']} with a photo and we'll get to you as fast as possible."),
         ("Are you insured?", "Yes — fully insured with public-liability cover on every job."),
-    ]
-    desc = f"Local roofer in {n}, Co. {cn}: roof repairs, chimney repairs, new roofs, flat roofs & leadwork. 5★ from {BIZ['reviews']} Google reviews. Free quotes — call {BIZ['phone']}."
+    ] + t.get("faqs", [])
+    desc = f"Local roofer in {n}, Co. {cn}: roof repairs, chimney repairs, new roofs, flat roofs, fascia & gutters. 5★ from {BIZ['reviews']} Google reviews. Free quotes — call {BIZ['phone']}."
     schemas = [biz_schema(), crumbs_schema(crumbs), service_schema(f"Roofing services in {n}", slug, [f"{n}, County {cn}"] + near, desc), faq_schema(faqs)]
     h = head(R, f"Roofer {n} | Roofing & Chimney Repairs {n}, Co. {cn}", desc, slug, schemas)
     svc_list = "".join(
@@ -532,6 +532,7 @@ def build_town(t):
     prose = f"""<span class="eyebrow">Roofer in {e(n)}</span>
 <h2>Roofing &amp; chimney specialists in {e(n)}</h2>
 <p>{e(t['about'])}</p>
+{"".join(f"<p>{e(x)}</p>" for x in t.get("more", []))}
 <p>Whether it's a single slipped slate, a damp chimney breast, a leaking flat roof or a complete new roof, you'll get honest advice, a clear written price and work done properly by a fully insured team with a perfect 5-star record on Google.</p>
 <h2>Our services in {e(n)}</h2>
 <ul style="padding-left:20px">{svc_list}</ul>
@@ -542,7 +543,7 @@ def build_town(t):
 <p style="margin-top:1.2em">Elsewhere in Co. {cn}: {', '.join(f'<a href="{L(R, "roofers-" + x)}">{e(TWN[x]["name"])}</a>' for x in sibs)} — or see all <a href="{L(R, 'roofers-' + c['slug'])}">roofers in {cn}</a>.</p>
 <div class="callout"><b>Free quotes in {e(n)}.</b> Call or text {BIZ['phone']}, or WhatsApp a photo of the problem to {BIZ['wa']}.</div>"""
     side_links = [(f"{SVC[x]['name'].split(' (')[0]} {cn}", L(R, x + "-" + c["slug"])) for x in COMBO_SERVICES] + [(f"Roofers {cn}", L(R, "roofers-" + c["slug"]))]
-    body = phero(R, crumbs, f"Roofer in {e(n)}", f"Roof repairs, chimney repairs, new roofs, flat roofs and leadwork in {e(n)} and across Co. {cn}. Fully insured, free written quotes.", t["img"],
+    body = phero(R, crumbs, f"Roofer in {e(n)}", f"Roof repairs, chimney repairs, new roofs, flat roofs and guttering in {e(n)} and across Co. {cn}. Fully insured, free written quotes.", t["img"],
                  quote_card(f"Free roofing quote in {n}", "No call-out charge. We'll get straight back to you.", area=n)) + \
         f'<section><div class="wrap content"><div class="prose">{prose}</div>{sidebar(R, f"Popular in Co. {cn}", side_links)}</div></section>' + \
         reviews_block(R) + \
@@ -554,7 +555,7 @@ def build_work():
     R = "/"
     crumbs = [("Home", ""), ("Our Work", "our-work")]
     h = head(R, "Our Work | Recent Roofing & Chimney Projects",
-             "Photos of recent re-roofs, natural slate roofs, chimney repairs, GRP flat roofs and leadwork by Right Choice Roofing & Chimneys.", "our-work", [biz_schema(), crumbs_schema(crumbs)])
+             "Photos of recent re-roofs, natural slate roofs, chimney repairs, GRP flat roofs and fascia work by Right Choice Roofing & Chimneys.", "our-work", [biz_schema(), crumbs_schema(crumbs)])
     body = phero(R, crumbs, "Our Work", "Real roofs, chimneys and flat roofs completed by the Right Choice team — slating, tiling, leadwork, rebuilds and more.", "slate") + \
         f'<section><div class="wrap">{gallery(R)}</div></section>' + reviews_block(R)
     write("our-work", h + header(R) + body + footer(R), "0.6")

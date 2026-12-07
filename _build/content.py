@@ -13,6 +13,7 @@ BIZ = {
     "reviews": 96,
     "rating": "5.0",
     "google": "https://share.google/m3kYdlzrAce4MKZKf",
+    "facebook": "https://www.facebook.com/RightChoiceRoofingandChimneys/",
     # Town/county the business is based in, shown in the footer and schema. Leave "" to hide.
     "base_town": "",
     "base_county": "",

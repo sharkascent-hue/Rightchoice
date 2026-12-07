@@ -31,6 +31,7 @@ I = {
  "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 6l-10 7L2 6"/></svg>',
  "bolt": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg>',
  "quote": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+ "fb": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22z"/></svg>',
  "g": '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>',
 }
 STARS = "★★★★★"
@@ -63,7 +64,7 @@ def biz_schema():
         "contactPoint": {"@type": "ContactPoint", "telephone": BIZ["phone_intl"], "contactType": "customer service", "areaServed": "IE", "availableLanguage": "English"},
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Roofing & chimney services", "itemListElement": [
             {"@type": "Offer", "itemOffered": {"@type": "Service", "name": s["name"], "url": url(s["slug"])}} for s in SERVICES]},
-        "sameAs": [BIZ["google"]],
+        "sameAs": [BIZ["google"], BIZ["facebook"]],
     }
 
 def crumbs_schema(items):
@@ -189,6 +190,7 @@ def footer(R):
    <li><a href="https://wa.me/{BIZ['wa_intl']}">WhatsApp: {BIZ['wa']}</a></li>
    <li><a href="mailto:{BIZ['email']}">{BIZ['email']}</a></li>
    <li><a href="{BIZ['google']}" rel="noopener" target="_blank">Find us on Google</a></li>
+   <li><a href="{BIZ['facebook']}" rel="noopener" target="_blank">Follow us on Facebook</a></li>
    <li><a href="{L(R, 'our-work')}">Our work</a></li></ul></div>
  </div>
  <div class="towns">{towns}</div>
@@ -567,6 +569,7 @@ def build_contact():
  <a class="ccard" href="https://wa.me/{BIZ['wa_intl']}"><span class="ic wa">{I['wa']}</span><div><small>WhatsApp (send us photos)</small><b>{BIZ['wa']}</b></div></a>
  <a class="ccard" href="mailto:{BIZ['email']}"><span class="ic">{I['mail']}</span><div><small>Email</small><b>{BIZ['email']}</b></div></a>
  <a class="ccard" href="{BIZ['google']}" target="_blank" rel="noopener"><span class="ic">{I['g']}</span><div><small>5.0 ★ · {BIZ['reviews']} reviews</small><b>Find us on Google</b></div></a>
+ <a class="ccard" href="{BIZ['facebook']}" target="_blank" rel="noopener" style="grid-column:1/-1"><span class="ic">{I['fb']}</span><div><small>Facebook</small><b>Follow us on Facebook</b></div></a>
  <div class="ccard"><span class="ic">{I['pin']}</span><div><small>Areas we cover</small><b>{' · '.join(ALL_AREAS)}</b></div></div>
 </div>"""
     body = phero(R, crumbs, "Get a Free Quote", "Call, text, WhatsApp or send the form — we'll get back to you as soon as we can.", "onsite", quote_card("Request a free quote", "Fill this in and we'll get straight back to you.")) + \

@@ -319,10 +319,73 @@ COUNTIES = [
       ("Can you work on old stone or period houses?", "Yes. We work on period terraces, stone cottages and farmhouses with natural slate, traditional chimneys and leadwork."),
     ],
   },
+  {
+    "slug": "westmeath", "name": "Westmeath", "img": "reroof",
+    "blurb": "Mullingar, Athlone, Kinnegad, Moate & the lakelands.",
+    "intro": [
+      "Westmeath sits right in the middle of the country, and its roofs take the full force of the weather crossing the midlands. Mullingar and Athlone have older town-centre houses with natural slate roofs and tall chimneys, alongside large estates built from the 1990s onwards around Lakepoint, Ballinderry, Willow Park and Monksland.",
+      "Out in the countryside, around Castlepollard, Kilbeggan, Moate, Rochfortbridge and the lakes, we work on bungalows, farmhouses and older cottages with exposed chimneys and long roof runs. The M4 and M6 put most of the county within easy reach of our vans, so we can get out to look at a leak or storm damage quickly.",
+      "Our most common Westmeath jobs are roof repairs and storm damage, ridge and dry-verge repairs on estate houses, chimney repointing and rebuilds, GRP flat roofs on extensions, full re-roofs, and new fascia, soffit and gutters.",
+    ],
+    "towns": ["mullingar", "athlone", "kinnegad", "moate"],
+    "notes": {
+      "fascia-soffit-guttering": "Estates in Mullingar, Athlone and Kinnegad built in the late 1990s and 2000s are now showing their age at the roofline: cracked soffits, sagging gutters and leaking joints. On rural bungalows, long gutter runs take a beating from midland wind and rain. We replace and repair rooflines right across Westmeath.",
+      "roof-repairs": "Midland wind lifts ridge tiles and dry-verge caps on Westmeath estate houses, while older homes in Mullingar and Athlone suffer slipped slates and worn flashings. We trace leaks properly, re-fix or replace slates and tiles, and re-bed or mechanically fix ridges so they stay put.",
+      "chimney-repairs": "Rural Westmeath homes often have tall, exposed chimneys that take the worst of the weather, and town-centre houses in Mullingar and Athlone have older stacks with cracked render and failing flashing. We repoint, re-render, re-flash, fit caps and cowls, and rebuild where needed.",
+      "flat-roofs": "Kitchen extensions, garages and dormers across Westmeath are often covered in tired felt that ponds and splits. We replace them with seamless fibreglass (GRP) or torch-on felt, fit rooflights, and make sure the falls and outlets clear water quickly.",
+      "new-roofs": "Farmhouses and older bungalows around Castlepollard, Kilbeggan and Moate are often still on original slate or early concrete tiles. We strip and re-roof with breathable membrane, new battens and slate or tile, and we roof new builds and extensions across the county.",
+    },
+    "faqs": [
+      ("Do you cover rural Westmeath as well as the towns?", "Yes. As well as Mullingar, Athlone, Kinnegad and Moate, we work in Castlepollard, Kilbeggan, Rochfortbridge, Tyrrellspass, Delvin, Ballymore and on rural homes across the county."),
+      ("Do you cover the Roscommon side of Athlone?", "Yes. We work on both sides of the Shannon in Athlone, including Monksland and Monksland Park."),
+    ],
+  },
+  {
+    "slug": "cavan", "name": "Cavan", "img": "slate",
+    "blurb": "Cavan Town, Virginia, Bailieborough, Kingscourt & the lakes.",
+    "intro": [
+      "Cavan is a county of drumlins and lakes, with plenty of rain and some of the harder frosts in the country. That's tough on roofs: frost and wet get into ridge mortar, chimney render and old felt, and wind across the open drumlins finds every loose slate.",
+      "We work on everything from town-centre houses and terraces in Cavan Town, Virginia and Bailieborough to bungalows, farmhouses and one-off rural homes across the county. With Virginia and Kingscourt right on the Meath border, south and east Cavan are a short drive for our vans.",
+      "Common Cavan jobs include roof repairs and storm damage, chimney repairs and rebuilds, new GRP flat roofs, full re-roofs, and new fascia, soffit and gutters.",
+    ],
+    "towns": ["cavan-town", "virginia", "bailieborough", "kingscourt"],
+    "notes": {
+      "fascia-soffit-guttering": "Heavy Cavan rain shows up a failing roofline quickly: gutters that overflow, joints that drip and timber fascia that rots behind the paint. We fit new uPVC fascia, soffit, gutters and downpipes on homes across Cavan, from town houses to rural bungalows.",
+      "roof-repairs": "Frost and wet weather in Cavan open up ridge mortar and crack older slates and tiles, and wind across the drumlins lifts anything loose. We find the real source of a leak, replace slipped and broken slates, and re-bed or mechanically fix ridges and verges.",
+      "chimney-repairs": "Cavan's freeze-thaw winters are hard on chimneys: render cracks, mortar crumbles and flaunching breaks up, letting water into the chimney breast. We repoint, re-render, renew flaunching and lead flashing, fit caps and cowls, and rebuild stacks that are past repair.",
+      "flat-roofs": "Rain-soaked felt flat roofs on Cavan extensions and garages blister, split and pond. We replace them with seamless fibreglass (GRP) or torch-on felt, with correct falls and outlets, and fit rooflights where you want more light.",
+      "new-roofs": "Many Cavan farmhouses and older bungalows are on original slate or early concrete tiles that have been patched for years. A full re-roof with breathable membrane, new battens and slate or tile gives decades of protection. We also roof new builds and extensions.",
+    },
+    "faqs": [
+      ("Do you cover all of County Cavan?", "Yes. We work in Cavan Town, Virginia, Bailieborough, Kingscourt, Ballyjamesduff, Cootehill, Belturbet and Shercock, and on rural homes across the county."),
+      ("Can you repair chimneys damaged by frost?", "Yes. Frost damage to render, mortar and flaunching is one of the most common chimney problems we see in Cavan. We repair it properly so water stops getting in."),
+    ],
+  },
+  {
+    "slug": "laois", "name": "Laois", "img": "natslate",
+    "blurb": "Portlaoise, Portarlington, Mountmellick, Abbeyleix & beyond.",
+    "intro": [
+      "Laois has grown quickly along the M7 and M8, and its roofs show it. Portlaoise and Portarlington have large estates built from the late 1990s onwards that are now due ridge, dry-verge, fascia and gutter work, while the older streets of Portlaoise, Mountmellick, Abbeyleix and Stradbally have period houses with natural slate and tall chimneys.",
+      "Around the Slieve Bloom foothills and the rural south of the county, we work on farmhouses, bungalows and cottages where exposed chimneys and long roof runs take the brunt of the weather.",
+      "Our most common Laois jobs are roof repairs and storm damage, chimney repointing and rebuilds, GRP flat roofs on extensions, full re-roofs, and new fascia, soffit and gutters.",
+    ],
+    "towns": ["portlaoise", "portarlington", "mountmellick", "abbeyleix"],
+    "notes": {
+      "fascia-soffit-guttering": "Many Portlaoise and Portarlington estates are now 20 years old or more, and the original fascia, soffit and gutters are failing: cracked soffits, sagging gutters and leaking joints. We replace the whole roofline with maintenance-free uPVC across Laois.",
+      "roof-repairs": "On Laois estate houses we regularly fix lifted ridge tiles, broken dry-verge caps and slipped tiles after storms. On period houses in Portlaoise, Mountmellick and Abbeyleix, it's usually slipped slates, worn lead and leaking valleys. We trace leaks properly and fix the cause.",
+      "chimney-repairs": "Older Laois homes, from town-centre houses to farmhouses near the Slieve Blooms, often have chimneys with cracked render, crumbling mortar and failing flashing. We repoint, re-render, re-flash, fit caps and cowls, and rebuild stacks where needed.",
+      "flat-roofs": "Extensions, garages and dormers across Laois are often topped with felt that has started to pond and leak. We replace it with seamless fibreglass (GRP) or torch-on felt, fit rooflights, and get the falls right so water clears fast.",
+      "new-roofs": "When an older Laois roof has had too many patch repairs, a full re-roof with breathable membrane, new battens and slate or tile is the right investment. We re-roof period houses, bungalows and farmhouses, and roof new builds and extensions.",
+    },
+    "faqs": [
+      ("Do you cover all of Laois?", "Yes. We work in Portlaoise, Portarlington, Mountmellick, Abbeyleix, Stradbally, Mountrath, Durrow and Rathdowney, and on rural homes across the county."),
+      ("Do you work on period houses in Laois towns?", "Yes. We repair and re-roof older houses in Portlaoise, Mountmellick, Abbeyleix and Stradbally with natural slate, lead and traditional chimneys, keeping their character."),
+    ],
+  },
 ]
 CTY = {c["slug"]: c for c in COUNTIES}
 
-ALL_AREAS = ["Dublin", "Meath", "Louth", "Wicklow"]
+ALL_AREAS = ["Dublin", "Meath", "Louth", "Wicklow", "Westmeath", "Cavan", "Laois"]
 
 # ---------------------------------------------------------------- TOWNS
 TOWNS = [
@@ -417,13 +480,49 @@ TOWNS = [
   {"slug":"blessington","name":"Blessington","county":"wicklow","img":"progress",
    "about":"West Wicklow around Blessington and the lakes is upland country with heavy rain and harder frosts. Roofs, chimneys and gutters here work hard. We repair leaks and storm damage, renew chimneys and re-roof homes in Blessington, Lacken, Valleymount and Baltinglass.",
    "near":["Lacken","Valleymount","Manor Kilbride","Kilbride","Dunlavin","Baltinglass"]},
+  {"slug":"mullingar","name":"Mullingar","county":"westmeath","img":"reroof",
+   "about":"Mullingar has older houses with natural slate and tall chimneys around the town centre, Mount Street and Dominick Street, and big estates out towards Lakepoint, Ballinderry and the Dublin Road. We carry out roof repairs, chimney repairs and rebuilds, GRP flat roofs, full re-roofs and new fascia, soffit and gutters across Mullingar.",
+   "near":["Ballinea","Multyfarnham","Killucan","Rochfortbridge","Castlepollard","Ballynacargy"]},
+  {"slug":"athlone","name":"Athlone","county":"westmeath","img":"slate",
+   "about":"Athlone straddles the Shannon, with period houses and terraces around the town centre and Connaught Street, and large estates on both sides of the river including Monksland. We repair storm damage and leaks, restore chimneys, fit GRP flat roofs, re-roof older homes and replace fascia, soffit and gutters right across Athlone.",
+   "near":["Monksland","Glasson","Moate","Kiltoom","Coosan","Ballykeeran"]},
+  {"slug":"kinnegad","name":"Kinnegad","county":"westmeath","img":"felt",
+   "about":"Kinnegad and the surrounding area have grown fast along the M4, with modern estates alongside older village houses and rural bungalows. We fix ridge and dry-verge problems on estate houses, repair chimneys, fit flat roofs and carry out full re-roofs around Kinnegad, Rochfortbridge and Killucan.",
+   "near":["Rochfortbridge","Killucan","Raharney","Tyrrellspass","Clonard","Milltownpass"]},
+  {"slug":"moate","name":"Moate","county":"westmeath","img":"repairs",
+   "about":"Moate and the surrounding countryside between Athlone and Kilbeggan have a mix of town houses, bungalows and farmhouses. We repair leaks and storm damage, restore chimneys, fit GRP flat roofs, replace fascia and gutters and carry out full re-roofs throughout the Moate area.",
+   "near":["Kilbeggan","Horseleap","Ballymore","Glasson","Tyrrellspass","Athlone"]},
+  {"slug":"cavan-town","name":"Cavan Town","county":"cavan","img":"slate",
+   "about":"Cavan Town has older houses and terraces with slate roofs and chimneys around Main Street, Farnham Street and the town centre, and newer estates on every side of town. We carry out roof repairs, chimney repairs and rebuilds, flat roofs, re-roofs and fascia, soffit and gutter work across Cavan Town and the surrounding area.",
+   "near":["Ballinagh","Butlersbridge","Crossdoney","Stradone","Belturbet","Killeshandra"]},
+  {"slug":"virginia","name":"Virginia","county":"cavan","img":"reroof",
+   "about":"Virginia sits on the shores of Lough Ramor, close to the Meath border, with a mix of town houses, estates and rural homes. We repair roofs and chimneys, fit GRP flat roofs, replace fascia, soffit and gutters and carry out full re-roofs in Virginia, Ballyjamesduff and the surrounding area.",
+   "near":["Ballyjamesduff","Mullagh","Maghera","Kilnaleck","Oldcastle","Bailieborough"]},
+  {"slug":"bailieborough","name":"Bailieborough","county":"cavan","img":"chimney",
+   "about":"Bailieborough and east Cavan have plenty of older houses and farmhouses with exposed chimneys, along with modern estates. We repair leaks and storm damage, repoint and rebuild chimneys, fit flat roofs and carry out full re-roofs around Bailieborough, Shercock and Cootehill.",
+   "near":["Shercock","Cootehill","Canningstown","Mullagh","Kingscourt","Virginia"]},
+  {"slug":"kingscourt","name":"Kingscourt","county":"cavan","img":"onsite",
+   "about":"Kingscourt sits on the Cavan, Meath and Monaghan borders, close to Dún a Rí forest. We repair roofs and chimneys, fit GRP flat roofs, replace fascia, soffit and gutters and carry out full re-roofs in Kingscourt and the surrounding area.",
+   "near":["Shercock","Bailieborough","Nobber","Kilmainhamwood","Moynalty","Carrickmacross"]},
+  {"slug":"portlaoise","name":"Portlaoise","county":"laois","img":"natslate",
+   "about":"Portlaoise has grown into one of the midlands' biggest towns, with older houses with natural slate and chimneys around Main Street and the town centre, and large estates out towards the Dublin Road, Kilminchy and Summerhill. We carry out roof repairs, chimney repairs, flat roofs, re-roofs and fascia, soffit and gutter work across Portlaoise.",
+   "near":["Kilminchy","Stradbally","Ballyroan","Mountrath","Emo","Timahoe"]},
+  {"slug":"portarlington","name":"Portarlington","county":"laois","img":"felt",
+   "about":"Portarlington has historic Georgian and Victorian streets alongside the large estates built as the town grew. We repair period slate roofs and chimneys, fix ridge and dry-verge problems on estate houses, fit flat roofs and replace fascia, soffit and gutters across Portarlington.",
+   "near":["Emo","Killenard","Ballybrittas","Mountmellick","Geashill","Clonygowan"]},
+  {"slug":"mountmellick","name":"Mountmellick","county":"laois","img":"chimney",
+   "about":"Mountmellick has handsome older houses with slate roofs and tall chimneys, as well as estates and rural homes towards the Slieve Bloom Mountains. We repair leaks and storm damage, restore chimneys, fit GRP flat roofs and carry out full re-roofs in Mountmellick and the surrounding area.",
+   "near":["Rosenallis","Clonaslee","Ballyfin","Portarlington","Portlaoise","Killeigh"]},
+  {"slug":"abbeyleix","name":"Abbeyleix","county":"laois","img":"slate",
+   "about":"Abbeyleix is a heritage town with fine period houses and natural slate roofs, surrounded by farmland and rural homes in south Laois. We repair and restore slate roofs, chimneys and leadwork, fit flat roofs, replace fascia and gutters and carry out full re-roofs around Abbeyleix, Durrow and Ballinakill.",
+   "near":["Durrow","Ballinakill","Ballyroan","Ballacolla","Rathdowney","Cullahill"]},
 ]
 TWN = {t["slug"]: t for t in TOWNS}
 
 HOME_FAQS = [
   ("Do you give free quotes?", "Yes — all quotes are free and there's no call-out charge for a quote. We'll assess the work and give you a clear, honest price."),
   ("Are you insured?", "Yes, we carry public-liability insurance on every job. We're happy to confirm our cover before we start."),
-  ("What areas do you cover?", "We cover Dublin, Meath, Louth and Wicklow. Not sure if we reach you? Just ask."),
+  ("What areas do you cover?", "We cover Dublin, Meath, Louth and Wicklow, plus Westmeath, Cavan and Laois. Not sure if we reach you? Just ask."),
   ("Do you do emergency repairs?", "Yes. For storm damage, leaks or slipped slates we respond as fast as we can to make your roof safe and watertight."),
   ("Can you repair just my chimney?", "Absolutely — chimney repairs, repointing, rebuilds, caps and flashing are a big part of what we do, with or without roof work."),
   ("How soon can you start?", "It depends on the weather and the size of the job, but we'll always give you a realistic timeframe when we quote. Emergencies are prioritised."),

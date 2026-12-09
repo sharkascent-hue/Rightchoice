@@ -44,7 +44,7 @@
   document.querySelectorAll('[data-cookie-settings]').forEach(function(b){b.addEventListener('click',function(){if(ck)ck.hidden=false})});
 
   // Quote forms: submit to Web3Forms (emails the enquiry), then go to /thank-you/; WhatsApp as an alternative
-  var WA='353870651238';
+  var WA='353858625446';
   document.querySelectorAll('form.form').forEach(function(f){
     var err=f.querySelector('.err'),btn=f.querySelector('.btn-submit');
     // Name and phone are a must. +353 is fixed in front of the phone box, so we want the 9 digits after it

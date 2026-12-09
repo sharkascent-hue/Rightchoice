@@ -1,7 +1,7 @@
 // ---- routing: canonical host/https, tidy URLs, and old (pre-rebuild WordPress) links sent to the closest new page
 const PAGES = Object.keys(FILES).filter(k => k.endsWith("/index.html") && k !== "/index.html").map(k => k.slice(1, -11)).filter(s => s !== "thank-you");
 const PLACES = PAGES.filter(s => s.startsWith("roofers-")).map(s => s.slice(8));
-const COUNTIES = ["dublin", "meath", "louth", "wicklow", "westmeath", "cavan", "laois"];
+const COUNTIES = ["dublin", "meath", "louth", "wicklow", "westmeath", "cavan", "laois", "kildare", "wexford"];
 const ASSET_EXT = /\.(css|js|mjs|map|png|jpe?g|webp|gif|svg|ico|avif|xml|txt|json|webmanifest|woff2?|ttf|pdf|zip)$/;
 const JUNK = /^\/(wp-admin|wp-login|wp-json|wp-includes|xmlrpc|cgi-bin|\.env|\.git|\.well-known)/;
 

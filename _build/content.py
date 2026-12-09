@@ -382,10 +382,52 @@ COUNTIES = [
       ("Do you work on period houses in Laois towns?", "Yes. We repair and re-roof older houses in Portlaoise, Mountmellick, Abbeyleix and Stradbally with natural slate, lead and traditional chimneys, keeping their character."),
     ],
   },
+  {
+    "slug": "kildare", "name": "Kildare", "img": "felt",
+    "blurb": "Naas, Newbridge, Maynooth, Celbridge & north Kildare.",
+    "intro": [
+      "Kildare has some of the fastest-growing towns in the country. Naas, Newbridge, Maynooth, Celbridge and Leixlip are full of estates built from the 1970s right through to the 2000s, and many of those roofs are now due ridge, dry-verge, valley, fascia and gutter work.",
+      "Beyond the commuter towns, we work on period houses in Kildare Town, Athy and Monasterevin, and on bungalows, farmhouses and one-off homes across the Curragh and the county's countryside. The M7 and M4 put all of Kildare within easy reach of our vans.",
+      "Our most common Kildare jobs are roof repairs and storm damage, ridge and dry-verge repairs on estate houses, chimney repointing and rebuilds, GRP flat roofs on extensions, full re-roofs, and new fascia, soffit and gutters.",
+    ],
+    "towns": ["naas", "newbridge", "maynooth", "celbridge"],
+    "notes": {
+      "fascia-soffit-guttering": "Thousands of Kildare estate houses in Naas, Newbridge, Maynooth, Celbridge and Leixlip still have their original fascia, soffit and gutters, which are now cracking, sagging and leaking. We replace the whole roofline with maintenance-free uPVC across Kildare.",
+      "roof-repairs": "On Kildare estate houses we regularly fix lifted ridge tiles, broken dry-verge caps, slipped tiles and leaking valleys, especially after storms. On older homes in Kildare Town, Athy and Monasterevin, it's usually slipped slates and worn lead. We trace leaks properly and fix the cause.",
+      "chimney-repairs": "Chimneys on older Kildare estate houses and rural homes often have cracked render, crumbling flaunching and failing lead flashing, letting water into the chimney breast. We repoint, re-render, re-flash, fit caps and cowls, and rebuild stacks where needed.",
+      "flat-roofs": "Kildare has huge numbers of kitchen extensions, garages and dormers topped with tired felt that ponds and splits. We replace them with seamless fibreglass (GRP) or torch-on felt, fit rooflights, and get the falls right so water clears fast.",
+      "new-roofs": "When an older Kildare roof has had too many patch repairs, a full re-roof with breathable membrane, new battens and slate or tile is the right investment. We re-roof estate houses, bungalows and period homes, and roof new builds and extensions.",
+    },
+    "faqs": [
+      ("Do you cover all of Kildare?", "Yes. We work in Naas, Newbridge, Maynooth, Celbridge, Leixlip, Clane, Sallins, Kill, Kildare Town, Athy, Monasterevin and Kilcock, and on rural homes across the county."),
+      ("Can you replace the fascia, soffit and gutters on my estate house?", "Yes. It's one of our most common jobs in Kildare. We strip off the old roofline and fit new uPVC fascia, soffit, gutters and downpipes, usually in a day or two."),
+    ],
+  },
+  {
+    "slug": "wexford", "name": "Wexford", "img": "slate",
+    "blurb": "Wexford Town, Gorey, Enniscorthy, New Ross & the coast.",
+    "intro": [
+      "Wexford's coastline means salt air, driving rain and strong sea winds, and that's hard on roofs. Ridge tiles lift, slates slip, lead and flashings wear, and fascia and gutters take a beating, especially on homes along the coast from Courtown and Curracloe to Rosslare.",
+      "We work on period houses and terraces in Wexford Town, Enniscorthy and New Ross, the large estates around Gorey and Wexford Town, and bungalows, farmhouses and holiday homes across the county. The M11 brings north Wexford within easy reach of our vans.",
+      "Common Wexford jobs include roof repairs and storm damage, chimney repairs and rebuilds, GRP flat roofs on extensions, full re-roofs, and new fascia, soffit and gutters.",
+    ],
+    "towns": ["wexford-town", "gorey", "enniscorthy", "new-ross"],
+    "notes": {
+      "fascia-soffit-guttering": "Salt air and sea wind are tough on rooflines along the Wexford coast, and older timber fascia rots quickly. We fit maintenance-free uPVC fascia, soffit, gutters and downpipes on homes across Wexford, from Gorey estates to coastal bungalows.",
+      "roof-repairs": "Coastal storms in Wexford lift ridge tiles, dry-verge caps and slates, and driving rain finds every weak spot in worn lead and valleys. We trace leaks properly, replace slipped and broken slates and tiles, and re-bed or mechanically fix ridges so they stay put.",
+      "chimney-repairs": "Exposed chimneys on Wexford homes take the full force of sea wind and rain: render cracks, flaunching breaks up and flashing fails. We repoint, re-render, renew lead flashing, fit caps and cowls, and rebuild stacks that are past repair.",
+      "flat-roofs": "Felt flat roofs on Wexford extensions, garages and holiday homes blister and split in the coastal weather. We replace them with seamless fibreglass (GRP) or torch-on felt, with correct falls and outlets, and fit rooflights where you want more light.",
+      "new-roofs": "Older Wexford farmhouses, cottages and bungalows are often on original slate or early concrete tiles that have been patched for years. A full re-roof with breathable membrane, new battens and slate or tile gives decades of protection. We also roof new builds and extensions.",
+    },
+    "faqs": [
+      ("Do you cover all of Wexford?", "Yes. We work in Wexford Town, Gorey, Enniscorthy, New Ross, Courtown, Bunclody, Ferns and Rosslare, and on rural and coastal homes across the county."),
+      ("Can you repair storm damage on coastal homes?", "Yes. Lifted ridge tiles, slipped slates and damaged flashing after coastal storms are some of the most common jobs we do in Wexford."),
+    ],
+  },
 ]
 CTY = {c["slug"]: c for c in COUNTIES}
 
-ALL_AREAS = ["Dublin", "Meath", "Louth", "Wicklow", "Westmeath", "Cavan", "Laois"]
+ALL_AREAS = ["Dublin", "Meath", "Louth", "Wicklow", "Kildare", "Wexford", "Westmeath", "Cavan", "Laois"]
 
 # ---------------------------------------------------------------- TOWNS
 TOWNS = [
@@ -516,13 +558,37 @@ TOWNS = [
   {"slug":"abbeyleix","name":"Abbeyleix","county":"laois","img":"slate",
    "about":"Abbeyleix is a heritage town with fine period houses and natural slate roofs, surrounded by farmland and rural homes in south Laois. We repair and restore slate roofs, chimneys and leadwork, fit flat roofs, replace fascia and gutters and carry out full re-roofs around Abbeyleix, Durrow and Ballinakill.",
    "near":["Durrow","Ballinakill","Ballyroan","Ballacolla","Rathdowney","Cullahill"]},
+  {"slug":"naas","name":"Naas","county":"kildare","img":"felt",
+   "about":"Naas has older houses with slate roofs and chimneys around Main Street and the town centre, and big estates out towards Sallins Road, Monread and Craddockstown. We carry out roof repairs, chimney repairs and rebuilds, GRP flat roofs, full re-roofs and new fascia, soffit and gutters across Naas.",
+   "near":["Sallins","Kill","Johnstown","Two Mile House","Kilcullen","Clane"]},
+  {"slug":"newbridge","name":"Newbridge","county":"kildare","img":"repairs",
+   "about":"Newbridge has grown out from its older town centre into large estates on every side, with the Curragh and Kildare Town close by. We fix ridge, dry-verge and valley problems on estate houses, repair chimneys, fit flat roofs, replace fascia and gutters and carry out full re-roofs across Newbridge.",
+   "near":["Kildare Town","Kilcullen","Caragh","Milltown","Rathangan","Brownstown"]},
+  {"slug":"maynooth","name":"Maynooth","county":"kildare","img":"reroof",
+   "about":"Maynooth has period houses around Main Street and the college, and estates built from the 1970s onwards right across the town. We repair leaks and storm damage, restore chimneys, fit GRP flat roofs, replace fascia, soffit and gutters and carry out full re-roofs in Maynooth and the surrounding area.",
+   "near":["Leixlip","Kilcock","Celbridge","Straffan","Rathcoffey","Clane"]},
+  {"slug":"celbridge","name":"Celbridge","county":"kildare","img":"fascia",
+   "about":"Celbridge and Leixlip have older village houses alongside large estates that are now due roofline and ridge work. We carry out roof repairs, chimney repairs, flat roofs, re-roofs and fascia, soffit and gutter replacements across Celbridge and Leixlip.",
+   "near":["Leixlip","Straffan","Ardclough","Hazelhatch","Maynooth","Lucan"]},
+  {"slug":"wexford-town","name":"Wexford Town","county":"wexford","img":"slate",
+   "about":"Wexford Town has narrow streets of older houses with slate roofs and chimneys, and newer estates out towards Clonard, Drinagh and Park. We repair storm damage and leaks, restore chimneys, fit GRP flat roofs, re-roof older homes and replace fascia, soffit and gutters across Wexford Town.",
+   "near":["Rosslare","Castlebridge","Curracloe","Drinagh","Murrintown","Killinick"]},
+  {"slug":"gorey","name":"Gorey","county":"wexford","img":"onsite",
+   "about":"Gorey has grown quickly along the M11, with large estates around the town and older houses on Main Street. Nearby coastal homes in Courtown and Ballymoney take the brunt of sea storms. We carry out roof repairs, chimney repairs, flat roofs, re-roofs and fascia, soffit and gutter work across Gorey.",
+   "near":["Courtown","Ballymoney","Arklow","Ferns","Camolin","Ballycanew"]},
+  {"slug":"enniscorthy","name":"Enniscorthy","county":"wexford","img":"chimney",
+   "about":"Enniscorthy has hillside streets of period houses with slate roofs and tall chimneys, plus estates and rural homes along the Slaney valley. We repair leaks and storm damage, repoint and rebuild chimneys, fit flat roofs and carry out full re-roofs around Enniscorthy.",
+   "near":["Ferns","Bunclody","Oylegate","Ballycarney","Kiltealy","The Ballagh"]},
+  {"slug":"new-ross","name":"New Ross","county":"wexford","img":"natslate",
+   "about":"New Ross is a historic port town on the Barrow, with older houses and terraces with natural slate and chimneys, and estates and farmhouses around it. We repair and restore slate roofs, chimneys and leadwork, fit flat roofs, replace fascia and gutters and carry out full re-roofs around New Ross.",
+   "near":["Campile","Ballinaboola","Glenmore","Rosbercon","Arthurstown","Adamstown"]},
 ]
 TWN = {t["slug"]: t for t in TOWNS}
 
 HOME_FAQS = [
   ("Do you give free quotes?", "Yes — all quotes are free and there's no call-out charge for a quote. We'll assess the work and give you a clear, honest price."),
   ("Are you insured?", "Yes, we carry public-liability insurance on every job. We're happy to confirm our cover before we start."),
-  ("What areas do you cover?", "We cover Dublin, Meath, Louth and Wicklow, plus Westmeath, Cavan and Laois. Not sure if we reach you? Just ask."),
+  ("What areas do you cover?", "We cover Dublin, Meath, Louth, Wicklow and Kildare, plus Wexford, Westmeath, Cavan and Laois. Not sure if we reach you? Just ask."),
   ("Do you do emergency repairs?", "Yes. For storm damage, leaks or slipped slates we respond as fast as we can to make your roof safe and watertight."),
   ("Can you repair just my chimney?", "Absolutely — chimney repairs, repointing, rebuilds, caps and flashing are a big part of what we do, with or without roof work."),
   ("How soon can you start?", "It depends on the weather and the size of the job, but we'll always give you a realistic timeframe when we quote. Emergencies are prioritised."),

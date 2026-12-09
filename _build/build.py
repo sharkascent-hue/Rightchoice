@@ -57,7 +57,7 @@ def biz_schema():
         "@context": "https://schema.org", "@type": "RoofingContractor", "@id": D + "/#business",
         "name": BIZ["name"], "url": D + "/", "telephone": BIZ["phone_intl"], "email": BIZ["email"],
         "logo": D + "/img/logo.png", "image": [D + "/img/og.jpg", D + "/img/" + IMG["progress"][0]],
-        "priceRange": "€€", "description": "Roofing and chimney specialists serving Dublin, Meath, Louth, Wicklow, Westmeath, Cavan and Laois. Roof repairs, new roofs, chimney repairs and rebuilds, flat roofs, leadwork, fascia, soffit and guttering. Fully insured, free quotes.",
+        "priceRange": "€€", "description": "Roofing and chimney specialists serving Dublin, Meath, Louth, Wicklow, Kildare, Wexford, Westmeath, Cavan and Laois. Roof repairs, new roofs, chimney repairs and rebuilds, flat roofs, leadwork, fascia, soffit and guttering. Fully insured, free quotes.",
         "areaServed": [{"@type": "AdministrativeArea", "name": f"County {c['name']}"} for c in COUNTIES],
         "address": {k: v for k, v in {"@type": "PostalAddress", "addressLocality": BIZ["base_town"], "addressRegion": f"Co. {BIZ['base_county']}" if BIZ["base_county"] else "", "addressCountry": "IE"}.items() if v},
         "knowsAbout": [s["name"] for s in SERVICES],
@@ -433,14 +433,14 @@ def build_service(s):
 def build_areas_index():
     R = "/"
     crumbs = [("Home", ""), ("Areas", "areas")]
-    h = head(R, "Areas We Cover | Roofers in Dublin, Meath, Louth, Wicklow, Westmeath, Cavan & Laois",
-             "Right Choice Roofing & Chimneys serve Dublin, Meath, Louth, Wicklow, Westmeath, Cavan and Laois. Find your local roofer.", "areas", [biz_schema(), crumbs_schema(crumbs)])
+    h = head(R, "Areas We Cover | Roofers in Dublin, Meath, Louth, Wicklow, Kildare, Wexford, Westmeath, Cavan & Laois",
+             "Right Choice Roofing & Chimneys serve Dublin, Meath, Louth, Wicklow, Kildare, Wexford, Westmeath, Cavan and Laois. Find your local roofer.", "areas", [biz_schema(), crumbs_schema(crumbs)])
     sections = ""
     for c in COUNTIES:
         chips = "".join(f'<a href="{L(R, "roofers-" + t)}">{e(TWN[t]["name"])}</a>' for t in c["towns"])
         combos = "".join(f'<a href="{L(R, x + "-" + c["slug"])}">{e(SVC[x]["name"].split(" (")[0])} {c["name"]}</a>' for x in COMBO_SERVICES)
         sections += f'<div style="padding:34px 0;border-bottom:1px solid var(--line)"><h2 style="font-size:1.7rem"><a href="{L(R, "roofers-" + c["slug"])}" style="color:inherit;text-decoration:none">Roofers in {c["name"]}</a></h2><p>{e(c["blurb"])}</p><div class="chips" style="margin-bottom:12px">{chips}</div><div class="chips">{combos}</div></div>'
-    body = phero(R, crumbs, "Areas We Cover", "Local roofing and chimney specialists for Dublin, Meath, Louth, Wicklow, Westmeath, Cavan and Laois.", "onsite") + \
+    body = phero(R, crumbs, "Areas We Cover", "Local roofing and chimney specialists for Dublin, Meath, Louth, Wicklow, Kildare, Wexford, Westmeath, Cavan and Laois.", "onsite") + \
         f'<section><div class="wrap"><div class="areas">{areas_grid(R)}</div>{sections}<p class="also">Not sure if we cover your area? <a href="tel:{BIZ["phone_intl"]}">Call {BIZ["phone"]}</a> and we\'ll tell you straight away.</p></div></section>'
     write("areas", h + header(R) + body + footer(R), "0.8")
 

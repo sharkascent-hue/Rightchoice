@@ -460,3 +460,23 @@ footer.site .linkish{color:#a9b8d3;text-decoration:none}footer.site .linkish:hov
 @media (max-width:760px){.ty-btns .btn{width:100%}}
 /* very small phones: let the long submit label wrap instead of pushing the form wider than its card */
 @media (max-width:360px){.form .row,.form .row-tel{grid-template-columns:1fr}.btn-submit{white-space:normal;min-width:0;max-width:100%;text-align:center;line-height:1.25;padding-left:.8em;padding-right:.8em}}
+/* compact quote form on phones: whole form fits on one screen */
+@media (max-width:760px){
+  .qc-head{padding:10px 16px 11px}
+  .qc-head::after{display:none}
+  .qc-tag{font-size:.6rem;padding:3px 8px;margin-bottom:4px}
+  .qc-head h1,.qc-head h2,.qc-head h3{font-size:1.08rem;margin:0}
+  .form{padding:11px 14px 10px;gap:7px}
+  .form .row{gap:8px}
+  .form label{font-size:.64rem;margin-bottom:2px;letter-spacing:.04em}
+  .form input,.form select,.form textarea{padding:8px 10px;border-radius:8px}
+  .form .tel .cc{padding:0 7px;border-radius:8px 0 0 8px}.form .tel input{border-radius:0 8px 8px 0}
+  .form textarea{min-height:40px;height:40px}
+  .form .btn-submit{padding:.9em 1em;margin-top:2px}
+  .form .wa-alt{font-size:.8rem;padding:2px;margin-top:-3px}
+  .form .note{font-size:.7rem;margin-top:-2px;gap:4px}
+  #quote{scroll-margin-top:72px}
+  .cookie{padding:10px 12px;gap:8px;bottom:8px;left:8px;right:8px;border-radius:12px}
+  .cookie p{font-size:.74rem;line-height:1.4}
+  .cookie .btn{padding:.55em .8em;font-size:.8rem}
+}

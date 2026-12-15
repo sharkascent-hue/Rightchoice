@@ -18,6 +18,8 @@
   document.addEventListener('click',function(ev){
     var a=ev.target.closest&&ev.target.closest('a[href^="tel:"]');
     if(a)track('phone_call_click',{link_url:a.getAttribute('href'),page_location:location.href},T.callLabel);
+    var w=ev.target.closest&&ev.target.closest('a[href*="wa.me/"]');
+    if(w)track('whatsapp_click',{link_url:w.getAttribute('href'),page_location:location.href},T.leadLabel);
   });
   // Thank-you page: fire generate_lead once, only when we arrived from a successful form send
   try{var pending=sessionStorage.getItem('rc_lead');
@@ -90,6 +92,7 @@
       var t=['Hi Right Choice Roofing, I\'d like a free quote.','Name: '+d.get('name'),'Phone: '+d.get('phone')];
       if(d.get('email'))t.push('Email: '+d.get('email'));
       if(d.get('area'))t.push('Area: '+d.get('area'));if(d.get('service'))t.push('Job: '+d.get('service'));if(d.get('details'))t.push('Details: '+d.get('details'));
+      track('generate_lead',{method:'whatsapp',page_location:location.href},T.leadLabel);
       window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(t.join('\n')),'_blank','noopener');
     });
   });

@@ -169,6 +169,7 @@ def header(R, active=""):
   <li class="has-dd"><a href="{L(R, 'services')}">Services</a><div class="dd">{svc_links}</div></li>
   <li class="has-dd"><a href="{L(R, 'areas')}">Areas</a><div class="dd cols">{area_cols}</div></li>
   <li><a href="{L(R, 'our-work')}">Our Work</a></li>
+  <li><a href="{L(R, 'about')}">About</a></li>
   <li><a href="{L(R, '')}#reviews">Reviews</a></li>
   <li><a href="{L(R, 'contact')}">Contact</a></li>
  </ul></nav>
@@ -183,6 +184,7 @@ def header(R, active=""):
  <details><summary>Services</summary>{m_svc}</details>
  <details><summary>Areas we cover</summary>{m_area}<a href="{L(R, 'areas')}">All areas</a></details>
  <a href="{L(R, 'our-work')}">Our Work</a>
+ <a href="{L(R, 'about')}">About us</a>
  <a href="{L(R, 'contact')}">Contact</a>
  <div class="btns"><a class="btn btn-blue" href="tel:{BIZ['phone_intl']}">{I['phone']} Call</a><a class="btn btn-wa" href="https://wa.me/{BIZ['wa_intl']}">{I['wa']} WhatsApp</a></div>
 </div>
@@ -213,7 +215,8 @@ def footer(R):
    <li><a href="mailto:{BIZ['email']}">{BIZ['email']}</a></li>
    <li><a href="{BIZ['google']}" rel="noopener" target="_blank">Find us on Google</a></li>
    <li><a href="{BIZ['facebook']}" rel="noopener" target="_blank">Follow us on Facebook</a></li>
-   <li><a href="{L(R, 'our-work')}">Our work</a></li></ul></div>
+   <li><a href="{L(R, 'our-work')}">Our work</a></li>
+   <li><a href="{L(R, 'about')}">About us</a></li></ul></div>
  </div>
  <div class="towns">{towns}</div>
  {nap()}
@@ -585,6 +588,30 @@ def build_work():
         f'<section><div class="wrap">{gallery(R)}</div></section>' + reviews_block(R)
     write("our-work", h + header(R) + body + footer(R), "0.6")
 
+def build_about():
+    R = "/"
+    crumbs = [("Home", ""), ("About us", "about")]
+    h = head(R, "About Us | Over 20 Years' Roofing Experience",
+             f"Right Choice Roofing & Chimneys is run by John, a roofer with over 20 years' experience. Fully insured, 5★ from {BIZ['reviews']} Google reviews. Free quotes.",
+             "about", [biz_schema(), crumbs_schema(crumbs), {"@context": "https://schema.org", "@type": "AboutPage", "name": "About Right Choice Roofing & Chimneys", "url": url("about")}])
+    svc = "".join(f'<li><a href="{L(R, s["slug"])}">{e(s["name"])}</a></li>' for s in SERVICES)
+    areas = ", ".join(ALL_AREAS[:-1]) + " and " + ALL_AREAS[-1]
+    prose = f"""<span class="eyebrow">Our story</span><h2>Over 20 years on Irish roofs</h2>
+<p>Right Choice Roofing &amp; Chimneys is run by John, a roofer with over 20 years of hands-on experience. In that time he has repaired, rebuilt and re-roofed homes of every kind, from period houses with natural slate and tall chimneys to modern estate houses, bungalows and farmhouses.</p>
+<p>That experience is what you get on every job. John and the team will tell you honestly what your roof or chimney needs, and what it doesn't, and give you a clear written price before any work starts. No call-out charge, no pressure and no surprises. The people who quote your job are the people who do it, and we stand over every roof we touch.</p>
+<h2>Where we work</h2>
+<p>Today we have 3–4 vans on the road every day, covering {e(areas)}. Whether it's a slipped slate after a storm or a complete new roof, we come to you.</p>
+<h2>What we do</h2>
+<ul class="check">{svc}</ul>
+<h2>Why people choose us</h2>
+<p>We're fully insured, we turn up when we say we will, and we leave the site clean. Every one of our {BIZ['reviews']} Google reviews is five stars, and if you've had work done by us we'd love you to add yours.</p>"""
+    side = [(s["name"], L(R, s["slug"])) for s in SERVICES]
+    body = phero(R, crumbs, "About Right Choice Roofing &amp; Chimneys", "Run by John, with over 20 years' experience on roofs and chimneys. Honest advice, fair prices and work done properly.", "onsite",
+                 quote_card("Get your free quote", "Tell us about the job and we'll get straight back to you.")) + \
+        f'<section><div class="wrap content"><div class="prose">{prose}</div>{sidebar(R, "Our services", side)}</div></section>' + \
+        why_split(R, "Dublin, Meath, Louth and the surrounding counties") + reviews_block(R) + steps_block()
+    write("about", h + header(R) + body + footer(R), "0.6")
+
 def build_contact():
     R = "/"
     crumbs = [("Home", ""), ("Contact", "contact")]
@@ -692,5 +719,5 @@ if __name__ == "__main__":
     for c in COUNTIES:
         for sv in COMBO_SERVICES: build_combo(sv, c)
     for t in TOWNS: build_town(t)
-    build_work(); build_contact(); build_privacy(); build_thank_you(); build_404(); build_meta()
+    build_work(); build_about(); build_contact(); build_privacy(); build_thank_you(); build_404(); build_meta()
     print(f"Built {len(PAGES)} pages + 404, sitemap, robots")

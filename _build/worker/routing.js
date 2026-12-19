@@ -25,7 +25,8 @@ function guess(path) {
   if (/gallery|our-work|project|portfolio/.test(s)) return "/our-work/";
   if (/area|location|cover/.test(s)) return "/areas/";
   if (/service/.test(s)) return "/services/";
-  return "/";
+  if (/about|team|testimonial|review|faq|blog|news/.test(s)) return "/";
+  return "";
 }
 
 export default {
@@ -60,8 +61,9 @@ export default {
       if (/logo/.test(base) && /\.(png|webp|jpe?g|svg)$/.test(base)) return go("/img/logo.png");
       return serve("/404.html", url, 404);
     }
-    // any other old page link -> closest matching new page (home if nothing matches)
-    return go(guess(l));
+    // any other old page link -> closest matching new page; nothing matches -> real 404 page
+    const g = guess(l);
+    return g ? go(g) : serve("/404.html", url, 404);
   }
 };
 

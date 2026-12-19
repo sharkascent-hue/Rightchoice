@@ -93,8 +93,30 @@ try{{if(localStorage.getItem('rc_consent')==='granted')gtag('consent','update',{
 gtag('js',new Date());{cfg}</script>
 {loader}"""
 
+TMAX, DMAX = 60, 155
+def fit_title(t):
+    if "Right Choice" in t and len(t) <= TMAX: return t
+    t = t.replace(" | Right Choice Roofing & Chimneys", "").replace(" | Right Choice Roofing", "")
+    segs = t.split(" | ")
+    while True:
+        base = " | ".join(segs)
+        if len(base + " | Right Choice Roofing") <= TMAX: return base + " | Right Choice Roofing"
+        if len(base) <= TMAX: return base
+        if len(segs) == 1: return base[:TMAX - 1].rsplit(" ", 1)[0] + "…"
+        segs = segs[:-1]
+def fit_desc(d):
+    if len(d) <= DMAX: return d
+    import re as _re
+    ss = _re.split(r"(?<=[.!?])\s+", d)
+    while len(" ".join(ss)) > DMAX and len(ss) > 2: del ss[-2]
+    d = " ".join(ss)
+    return d if len(d) <= DMAX else d[:DMAX - 1].rsplit(" ", 1)[0].rstrip(",;:—-") + "…"
+SHORT_SVC = {"roof-repairs": ("Roof Repairs", "leaks, slipped slates, tiles & ridges fixed properly"), "chimney-repairs": ("Chimney Repairs", "repointing, rebuilds, flashing, caps & cowls"),
+  "flat-roofs": ("Flat Roofs", "GRP fibreglass & torch-on felt flat roofs"), "new-roofs": ("New Roofs", "full re-roofs in slate & tile, plus new builds"),
+  "fascia-soffit-guttering": ("Fascia, Soffits & Gutters", "uPVC fascia, soffit, gutters & downpipes")}
 def head(R, title, desc, slug, schemas, og_img="img/og.jpg", noindex=False):
-    full = title if "Right Choice" in title else f"{title} | Right Choice Roofing"
+    full = fit_title(title)
+    desc = fit_desc(desc)
     sj = "\n".join(f'<script type="application/ld+json">{json.dumps(s, ensure_ascii=False)}</script>' for s in schemas)
     return f"""<!doctype html>
 <html lang="en-IE">
@@ -138,7 +160,7 @@ def header(R, active=""):
     m_area = "".join(f'<a href="{L(R, "roofers-" + c["slug"])}">Roofers {c["name"]}</a>' for c in COUNTIES)
     return f"""<a class="sr" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap">
- <div class="tb-l"><span><span class="stars">{STARS}</span> 5.0 from {BIZ['reviews']} Google reviews</span><span class="hide-m">Serving Dublin, Meath, Louth &amp; Wicklow · Fully insured · Free quotes</span></div>
+ <div class="tb-l"><span><span class="stars">{STARS}</span> 5.0 from {BIZ['reviews']} Google reviews</span><span class="hide-m">Serving 9 counties · Fully insured · Free quotes</span></div>
  <div class="tb-r"><a href="mailto:{BIZ['email']}">{BIZ['email']}</a><a href="https://wa.me/{BIZ['wa_intl']}">WhatsApp {BIZ['wa']}</a></div>
 </div></div>
 <header class="site"><div class="wrap">
@@ -175,7 +197,7 @@ def footer(R):
         towns += f'<div><b>{c["name"]}:</b>' + "".join(f'<a href="{L(R, "roofers-" + t)}">Roofer {e(TWN[t]["name"])}</a>' for t in c["towns"]) + "</div>"
     return f"""</main>
 <section class="cta"><div class="wrap">
- <div><h2>Need a roofer you can trust?</h2><p>Free, no-obligation quotes across Dublin, Meath, Louth &amp; Wicklow.</p></div>
+ <div><h2>Need a roofer you can trust?</h2><p>Free, no-obligation quotes across Dublin, Meath, Louth, Wicklow, Kildare, Wexford, Westmeath, Cavan &amp; Laois.</p></div>
  <div class="btns"><a class="btn btn-amber btn-lg" href="tel:{BIZ['phone_intl']}">{I['phone']} Call {BIZ['phone']}</a><a class="btn btn-ghost btn-lg" href="#quote">Get a Free Quote</a></div>
 </div></section>
 <footer class="site"><div class="wrap">
@@ -370,24 +392,24 @@ def areas_grid(R):
 def build_home():
     R = "/"
     schemas = [biz_schema(), {"@context": "https://schema.org", "@type": "WebSite", "@id": D + "/#website", "url": D + "/", "name": BIZ["name"], "publisher": {"@id": D + "/#business"}}, faq_schema(HOME_FAQS)]
-    h = head(R, "Roofers Dublin, Meath, Louth & Wicklow | Right Choice Roofing & Chimneys",
-             "Trusted roofing & chimney specialists serving Dublin, Meath, Louth & Wicklow. Roof repairs, new roofs, chimney repairs, flat roofs & leadwork. 5★ from 96 Google reviews. Free quotes.", "", schemas)
+    h = head(R, "Roofers Dublin, Meath & Louth | Right Choice Roofing",
+             "Roofers in Dublin, Meath, Louth & 6 more counties: roof repairs, re-roofs, chimneys, flat roofs & gutters. 5★ from 96 Google reviews. Free quotes.", "", schemas)
     town_chips = "".join(f'<a href="{L(R, "roofers-" + t["slug"])}">{e(t["name"])}</a>' for t in TOWNS)
     body = f"""
-{phero(R, None, "Roofing &amp; Chimney Specialists in <em>Dublin, Meath, Louth &amp; Wicklow</em>", "Roof repairs, full re-roofs, chimney rebuilds, flat roofs and leadwork — honest, reliable work from a trusted team serving Dublin, Meath, Louth and Wicklow.", "onsite", quote_card("Get your free quote", "Tell us about your roof or chimney and we'll get straight back to you.", hlevel="h2"), home=True)}
+{phero(R, None, "Roofing &amp; Chimney Specialists in <em>Dublin, Meath, Louth &amp; Wicklow</em>", "Roof repairs, full re-roofs, chimney rebuilds, flat roofs and leadwork — honest, reliable work from a trusted team serving Dublin, Meath, Louth and beyond.", "onsite", quote_card("Get your free quote", "Tell us about your roof or chimney and we'll get straight back to you.", hlevel="h2"), home=True)}
 <section id="services"><div class="wrap">
  <div class="head"><div><span class="eyebrow">What we do</span><h2>Complete roofing &amp; chimney services</h2></div><p class="lead" style="max-width:480px;margin:0">One trusted team for everything roof and chimney — repairs, replacements and restoration.</p></div>
  <div class="grid g3">{svc_cards(R, only=[s["slug"] for s in SERVICES[:6]])}</div>
  <p class="also center">Roof leaking after a storm? See <a href="{L(R, 'storm-emergency-repairs')}">storm &amp; emergency roof repairs</a>.</p>
 </div></section>
-{why_split(R, "Dublin, Meath, Louth and Wicklow")}
+{why_split(R, "Dublin, Meath, Louth and the surrounding counties")}
 <section class="bg-2" id="work"><div class="wrap">
  <div class="head"><div><span class="eyebrow">Our work</span><h2>Recent jobs</h2></div><a class="btn btn-outline" href="{L(R, 'our-work')}">View all projects</a></div>
  {gallery(R, ["progress", "slate", "chimney", "repairs", "grp", "felt", "flat", "onsite"])}
 </div></section>
 {reviews_block(R)}
 <section id="areas"><div class="wrap">
- <div class="center" style="margin-bottom:44px"><span class="eyebrow">Areas we cover</span><h2>Roofers serving Dublin, Meath, Louth &amp; Wicklow</h2><p class="lead">With 3–4 vans on the road daily, we cover Dublin, Meath, Louth and Wicklow.</p></div>
+ <div class="center" style="margin-bottom:44px"><span class="eyebrow">Areas we cover</span><h2>Roofers serving 9 counties</h2><p class="lead">With 3–4 vans on the road daily, we cover Dublin, Meath, Louth, Wicklow, Kildare, Wexford, Westmeath, Cavan &amp; Laois.</p></div>
  <div class="areas">{areas_grid(R)}</div>
  <div class="chips" style="justify-content:center;margin-top:34px">{town_chips}</div>
 </div></section>
@@ -400,7 +422,7 @@ def build_services_index():
     R = "/"
     crumbs = [("Home", ""), ("Services", "services")]
     h = head(R, "Roofing & Chimney Services | Repairs, Re-Roofs, Flat Roofs",
-             "All our roofing and chimney services: roof repairs, new roofs, chimney repairs & rebuilds, GRP flat roofs, leadwork, fascia, soffit & guttering and emergency storm repairs.", "services",
+             "All our roofing & chimney services: roof repairs, re-roofs, chimney repairs, GRP flat roofs, leadwork, fascia, soffit & guttering. Free quotes.", "services",
              [biz_schema(), crumbs_schema(crumbs)])
     body = phero(R, crumbs, "Roofing &amp; Chimney Services", "From a single slipped slate to a complete new roof — everything your roof and chimney needs, done properly by one trusted team.", "felt") + \
         f'<section><div class="wrap"><div class="grid g3">{svc_cards(R)}</div></div></section>' + steps_block()
@@ -410,9 +432,10 @@ def build_service(s):
     R = "/"
     slug = s["slug"]
     crumbs = [("Home", ""), ("Services", "services"), (s["name"], slug)]
-    desc = f"{s['name']} across Dublin, Meath, Louth & Wicklow. {s['short']} Fully insured, 5★ Google rated. Free quotes — call {BIZ['phone']}."
+    nm = s['name'].split(' (')[0]
+    desc = next(d for d in [f"{nm}: {s['short']} Serving Dublin, Meath, Louth & beyond. Free quotes: {BIZ['phone']}.", f"{nm}: {s['short']} Free quotes: {BIZ['phone']}.", f"{s['short']} Free quotes: {BIZ['phone']}."] if len(d) <= DMAX)
     schemas = [biz_schema(), crumbs_schema(crumbs), service_schema(s["name"], slug, [f"County {c['name']}" for c in COUNTIES], s["short"]), faq_schema(s["faqs"])]
-    h = head(R, s["title"], desc[:300], slug, schemas)
+    h = head(R, s["title"], desc, slug, schemas)
     area_links = []
     if slug in COMBO_SERVICES:
         area_links = "".join(f'<a href="{L(R, slug + "-" + c["slug"])}">{e(s["name"].split(" (")[0])} {c["name"]}</a>' for c in COUNTIES)
@@ -421,7 +444,7 @@ def build_service(s):
     blocks = list(s["body"])
     blocks.insert(3, ("img", s["img2"]))
     blocks.append(("h2", f"{s['name']} near you"))
-    blocks.append(("p", f"We carry out {s['kw']} right across Dublin, Meath, Louth and Wicklow."))
+    blocks.append(("p", f"We carry out {s['kw']} right across Dublin, Meath, Louth, Wicklow, Kildare, Wexford, Westmeath, Cavan and Laois."))
     blocks.append(("html", f'<div class="chips">{area_links}</div>'))
     side_links = [(x["name"], L(R, x["slug"])) for x in SERVICES]
     body = phero(R, crumbs, e(s["h1"]), e(s["sub"]), s["img"], quote_card("Free quote for " + s["name"].lower().split(" (")[0], "No call-out charge. We'll get straight back to you.", service="")) + \
@@ -433,8 +456,8 @@ def build_service(s):
 def build_areas_index():
     R = "/"
     crumbs = [("Home", ""), ("Areas", "areas")]
-    h = head(R, "Areas We Cover | Roofers in Dublin, Meath, Louth, Wicklow, Kildare, Wexford, Westmeath, Cavan & Laois",
-             "Right Choice Roofing & Chimneys serve Dublin, Meath, Louth, Wicklow, Kildare, Wexford, Westmeath, Cavan and Laois. Find your local roofer.", "areas", [biz_schema(), crumbs_schema(crumbs)])
+    h = head(R, "Areas We Cover | Roofers in 9 Counties",
+             "Roofers covering Dublin, Meath, Louth, Wicklow, Kildare, Wexford, Westmeath, Cavan and Laois. Find your local roofer.", "areas", [biz_schema(), crumbs_schema(crumbs)])
     sections = ""
     for c in COUNTIES:
         chips = "".join(f'<a href="{L(R, "roofers-" + t)}">{e(TWN[t]["name"])}</a>' for t in c["towns"])
@@ -456,7 +479,7 @@ def build_county(c):
     ]
     desc = f"Trusted roofers in {n}: roof repairs, new roofs, chimney repairs, flat roofs, leadwork & guttering. 5★ from {BIZ['reviews']} Google reviews. Fully insured, free quotes. Call {BIZ['phone']}."
     schemas = [biz_schema(), crumbs_schema(crumbs), service_schema(f"Roofing contractor in County {n}", slug, [f"County {n}"] + [TWN[t]["name"] for t in c["towns"]], desc), faq_schema(faqs)]
-    h = head(R, f"Roofers {n} | Roof & Chimney Repairs, Flat Roofs | Free Quotes", desc, slug, schemas)
+    h = head(R, f"Roofers {n} | Roof & Chimney Repairs | Right Choice", desc, slug, schemas)
     intro = "".join(f"<p>{e(p)}</p>" for p in c["intro"])
     combos = "".join(f'<li><a href="{L(R, x + "-" + c["slug"])}">{e(SVC[x]["name"].split(" (")[0])} {n}</a></li>' for x in COMBO_SERVICES)
     svc_grid = svc_cards(R, link_fn=lambda s: L(R, s["slug"] + "-" + c["slug"]) if s["slug"] in COMBO_SERVICES else L(R, s["slug"]),
@@ -484,9 +507,11 @@ def build_combo(sv, c):
     crumbs = [("Home", ""), (f"Roofers {n}", "roofers-" + c["slug"]), (f"{sname} {n}", slug)]
     town_names = [TWN[t]["name"] for t in c["towns"]]
     faqs = s["faqs"][:3] + [c["faqs"][0], (f"Do you give free quotes for {s['kw']} in {n}?", f"Yes — free written quotes anywhere in County {n}, with no call-out charge.")]
-    desc = f"{sname} in {n} — {s['short']} Covering {', '.join(town_names[:4])} & all of Co. {n}. 5★ Google rated, fully insured. Free quotes: {BIZ['phone']}."
+    st, sb = SHORT_SVC.get(sv, (sname, s['short']))
+    desc = f"{st} in {n}: {sb}. Covering {town_names[0]}, {town_names[1]} & all of Co. {n}. Free quotes: {BIZ['phone']}."
+    if len(desc) > DMAX: desc = f"{st} in {n}: {sb}. Covering all of Co. {n}. Free quotes: {BIZ['phone']}."
     schemas = [biz_schema(), crumbs_schema(crumbs), service_schema(f"{sname} in County {n}", slug, [f"County {n}"] + town_names, s["short"]), faq_schema(faqs)]
-    h = head(R, s["combo_title"].format(n=n) if s.get("combo_title") else f"{sname} {n} | {s['bullets'][0]} & More | Free Quotes", desc[:300], slug, schemas)
+    h = head(R, f"{st} {n} | Free Quotes | Right Choice Roofing" if len(f"{st} {n} | Free Quotes | Right Choice Roofing") <= TMAX else f"{st} {n} | Right Choice Roofing", desc, slug, schemas)
     checklist = next(v for k, v in s["body"] if k == "check")
     towns = "".join(f'<a href="{L(R, "roofers-" + t)}">{e(TWN[t]["name"])}</a>' for t in c["towns"])
     others = [(f"{SVC[x]['name'].split(' (')[0]} {n}", L(R, x + "-" + c["slug"])) for x in COMBO_SERVICES] + [(f"All roofing in {n}", L(R, "roofers-" + c["slug"]))]
@@ -524,7 +549,7 @@ def build_town(t):
     ] + t.get("faqs", [])
     desc = f"Local roofer in {n}, Co. {cn}: roof repairs, chimney repairs, new roofs, flat roofs, fascia & gutters. 5★ from {BIZ['reviews']} Google reviews. Free quotes — call {BIZ['phone']}."
     schemas = [biz_schema(), crumbs_schema(crumbs), service_schema(f"Roofing services in {n}", slug, [f"{n}, County {cn}"] + near, desc), faq_schema(faqs)]
-    h = head(R, f"Roofer {n} | Roofing & Chimney Repairs {n}, Co. {cn}", desc, slug, schemas)
+    h = head(R, f"Roofer {n} | Roof & Chimney Repairs | Right Choice" if len(f"Roofer {n} | Roof & Chimney Repairs | Right Choice") <= TMAX else f"Roofer {n}, Co. {cn} | Right Choice Roofing", desc, slug, schemas)
     svc_list = "".join(
         f'<li><a href="{L(R, (s["slug"] + "-" + c["slug"]) if s["slug"] in COMBO_SERVICES else s["slug"])}">{e(s["name"])}</a> — {e(s["short"])}</li>'
         for s in SERVICES)

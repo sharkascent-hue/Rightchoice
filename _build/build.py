@@ -160,7 +160,7 @@ def header(R, active=""):
     m_area = "".join(f'<a href="{L(R, "roofers-" + c["slug"])}">Roofers {c["name"]}</a>' for c in COUNTIES)
     return f"""<a class="sr" href="#main">Skip to content</a>
 <div class="topbar"><div class="wrap">
- <div class="tb-l"><span><span class="stars">{STARS}</span> 5.0 from {BIZ['reviews']} Google reviews</span><span class="hide-m">Serving 9 counties · Fully insured · Free quotes</span></div>
+ <div class="tb-l"><span><span class="stars">{STARS}</span> 5.0 from {BIZ['reviews']} Google reviews</span><span class="hide-m">{f"Serving all of Co. {LOCAL['name']}" if LOCAL else "Serving 9 counties"} · Fully insured · Free quotes</span></div>
  <div class="tb-r"><a href="mailto:{BIZ['email']}">{BIZ['email']}</a><a href="https://wa.me/{BIZ['wa_intl']}">WhatsApp {BIZ['wa']}</a></div>
 </div></div>
 <header class="site"><div class="wrap">
@@ -199,7 +199,7 @@ def footer(R):
         towns += f'<div><b>{c["name"]}:</b>' + "".join(f'<a href="{L(R, "roofers-" + t)}">Roofer {e(TWN[t]["name"])}</a>' for t in c["towns"]) + "</div>"
     return f"""</main>
 <section class="cta"><div class="wrap">
- <div><h2>Need a roofer you can trust?</h2><p>Free, no-obligation quotes across Dublin, Meath, Louth, Wicklow, Kildare, Wexford, Westmeath, Cavan &amp; Laois.</p></div>
+ <div><h2>Need a roofer you can trust?</h2><p>{f"Free, no-obligation quotes anywhere in Co. {LOCAL['name']}." if LOCAL else "Free, no-obligation quotes across Dublin, Meath, Louth, Wicklow, Kildare, Wexford, Westmeath, Cavan &amp; Laois."}</p></div>
  <div class="btns"><a class="btn btn-amber btn-lg" href="tel:{BIZ['phone_intl']}">{I['phone']} Call {BIZ['phone']}</a><a class="btn btn-ghost btn-lg" href="#quote">Get a Free Quote</a></div>
 </div></section>
 <footer class="site"><div class="wrap">
@@ -263,7 +263,7 @@ def quote_card(heading="Get your free quote", sub="Tell us about the job and we'
   <div class="row row-tel"><div><label for="q-name">Name</label><input id="q-name" name="name" autocomplete="name" placeholder="Your name" required></div>
   <div><label for="q-phone">Phone</label><div class="tel"><span class="cc" aria-hidden="true">+353</span><input id="q-phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="85 123 4567" aria-label="Phone number, after +353" required></div></div></div>
   <div><label for="q-email">Email (optional)</label><input id="q-email" name="email" type="email" autocomplete="email" inputmode="email" maxlength="120" placeholder="you@example.com"></div>
-  <div class="row"><div><label for="q-area">Town / area</label><input id="q-area" name="area" value="{e(area)}" placeholder="e.g. Swords" autocomplete="address-level2"></div>
+  <div class="row"><div><label for="q-area">Town / area</label><input id="q-area" name="area" value="{e(area)}" placeholder="e.g. {e(TWN[LOCAL["towns"][0]]["name"]) if LOCAL else "Swords"}" autocomplete="address-level2"></div>
   <div><label for="q-svc">What do you need?</label><select id="q-svc" name="service"><option value="">Choose…</option>{opts}</select></div></div>
   <div><label for="q-det">Details (optional)</label><textarea id="q-det" name="details" rows="2" placeholder="e.g. leak above the back bedroom after the storm"></textarea></div>
   <p class="err" role="alert">Please add your name and phone number.</p>
@@ -340,6 +340,11 @@ def crumbs_html(R, items):
 
 MONTAGE = ["onsite", "progress", "slate", "repairs", "chimney", "grp", "natslate", "felt"]
 
+LOCAL = None  # county dict while building that county's own pages: keeps the page 100% local
+def local_towns(c):
+    names = [TWN[t]["name"] for t in c["towns"]]
+    extra = [x for x in TWN[c["towns"][0]].get("near", []) if x not in names][:3]
+    return names + extra
 def phero(R, crumbs, h1, sub, imgkey, form=None, ctas=True, home=False):
     """Hero used on every page: photo montage background, headline left, quote form in the hero."""
     keys = ([imgkey] if imgkey in MONTAGE else []) + [k for k in MONTAGE if k != imgkey]
@@ -351,7 +356,7 @@ def phero(R, crumbs, h1, sub, imgkey, form=None, ctas=True, home=False):
     return f"""<section class="hero{' home' if home else ''}">
  <div class="montage" aria-hidden="true">{tiles}</div>
  <div class="wrap">
-  <div class="h-head">{cr}{rating}<h1>{h1}</h1><div class="h-areas">{I["pin"]}<span><b>Areas we cover:</b> {" · ".join(ALL_AREAS)}</span></div></div>
+  <div class="h-head">{cr}{rating}<h1>{h1}</h1><div class="h-areas">{I["pin"]}<span>{(f'<b>Covering all of Co. {LOCAL["name"]}:</b> ' + " · ".join(e(x) for x in local_towns(LOCAL))) if LOCAL else ('<b>Areas we cover:</b> ' + " · ".join(f'<a href="{L(R, "roofers-" + c["slug"])}">{c["name"]}</a>' for c in COUNTIES))}</span></div></div>
   {form or quote_card()}
   <div class="h-rest"><p class="sub">{sub}</p>{btns}{ticks}</div>
  </div>
@@ -415,6 +420,7 @@ def build_home():
  <div class="center" style="margin-bottom:44px"><span class="eyebrow">Areas we cover</span><h2>Roofers serving 9 counties</h2><p class="lead">With 3–4 vans on the road daily, we cover Dublin, Meath, Louth, Wicklow, Kildare, Wexford, Westmeath, Cavan &amp; Laois.</p></div>
  <div class="areas">{areas_grid(R)}</div>
  <div class="chips" style="justify-content:center;margin-top:34px">{town_chips}</div>
+ <div class="loc-links"><h3>Find a roofer in your county</h3>{"".join(f'<p><a class="cty" href="{L(R, "roofers-" + c["slug"])}">Roofers {c["name"]}</a>' + "".join(f'<a href="{L(R, sv + "-" + c["slug"])}">{e(SHORT_SVC[sv][0])} {c["name"]}</a>' for sv in COMBO_SERVICES) + "</p>" for c in COUNTIES)}</div>
 </div></section>
 {steps_block()}
 {faq_block(HOME_FAQS, bg="")}
@@ -715,9 +721,11 @@ if __name__ == "__main__":
     build_home(); build_services_index()
     for s in SERVICES: build_service(s)
     build_areas_index()
-    for c in COUNTIES: build_county(c)
     for c in COUNTIES:
+        LOCAL = c; build_county(c)
         for sv in COMBO_SERVICES: build_combo(sv, c)
-    for t in TOWNS: build_town(t)
+    for t in TOWNS:
+        LOCAL = CTY[t["county"]]; build_town(t)
+    LOCAL = None
     build_work(); build_about(); build_contact(); build_privacy(); build_thank_you(); build_404(); build_meta()
     print(f"Built {len(PAGES)} pages + 404, sitemap, robots")

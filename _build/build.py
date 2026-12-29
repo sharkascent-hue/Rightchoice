@@ -220,7 +220,7 @@ def footer(R):
  </div>
  <div class="towns">{towns}</div>
  {nap()}
- <div class="base"><span>© <span id="yr">{datetime.date.today().year}</span> {e(BIZ['name'])}. All rights reserved. · <a href="{L(R, 'privacy-policy')}">Privacy policy</a> · <button type="button" class="linkish" data-cookie-settings>Cookie settings</button></span><a class="made-by" href="https://almlabmarketing.com" target="_blank" rel="noopener">Website made by <img src="https://almlabmarketing.com/almlab-credit.png" alt="AlmLab" width="106" height="40" loading="lazy"></a></div>
+ <div class="base"><span>© <span id="yr">{datetime.date.today().year}</span> {e(BIZ['name'])}. All rights reserved. · <a href="{L(R, 'privacy-policy')}">Privacy policy</a> · <button type="button" class="linkish" data-cookie-settings>Cookie settings</button></span><a class="made-by" href="https://almlabmarketing.com" target="_blank" rel="noopener">Website made by <img src="{R}img/almlab-credit.png" alt="AlmLab" width="106" height="40" loading="lazy"></a></div>
 </div></footer>
 <nav class="mbar" aria-label="Quick contact">
  <a href="tel:{BIZ['phone_intl']}">{I['phone']}Call</a>
